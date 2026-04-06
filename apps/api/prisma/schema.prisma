@@ -1,0 +1,152 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id          String        @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String        @unique
+  phone       String?
+  companyId   String?
+  status      LeadStatus    @default(NEW)
+  source      String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  company     Company?      @relation(fields: [companyId], references: [id])
+  interactions Interaction[]
+  
+  @@index([email])
+  @@index([status])
+  @@map("leads")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+model Contact {
+  id          String        @id @default(cuid())
+  firstName   String
+  lastName    String
+  email       String        @unique
+  phone       String?
+  companyId   String?
+  title       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  company     Company?      @relation(fields: [companyId], references: [id])
+  opportunities Opportunity[]
+  interactions Interaction[]
+  
+  @@index([email])
+  @@map("contacts")
+}
+
+model Company {
+  id          String        @id @default(cuid())
+  name        String
+  industry    String?
+  website     String?
+  size        Int?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  leads       Lead[]
+  contacts    Contact[]
+  opportunities Opportunity[]
+  
+  @@map("companies")
+}
+
+model Opportunity {
+  id                String        @id @default(cuid())
+  title             String
+  companyId         String?
+  contactId         String?
+  value             Float
+  probability       Int           @default(0)
+  stageId           String
+  expectedCloseDate DateTime?
+  closedAt          DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  
+  company           Company?      @relation(fields: [companyId], references: [id])
+  contact           Contact?      @relation(fields: [contactId], references: [id])
+  stage             PipelineStage @relation(fields: [stageId], references: [id])
+  interactions      Interaction[]
+  
+  @@index([stageId])
+  @@map("opportunities")
+}
+
+model PipelineStage {
+  id          String        @id @default(cuid())
+  name        String
+  order       Int
+  probability Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  opportunities Opportunity[]
+  
+  @@unique([order])
+  @@map("pipeline_stages")
+}
+
+model Interaction {
+  id            String          @id @default(cuid())
+  type          InteractionType
+  subject       String
+  notes         String?
+  leadId        String?
+  contactId     String?
+  opportunityId String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  
+  lead          Lead?           @relation(fields: [leadId], references: [id])
+  contact       Contact?        @relation(fields: [contactId], references: [id])
+  opportunity   Opportunity?    @relation(fields: [opportunityId], references: [id])
+  
+  @@index([leadId])
+  @@index([contactId])
+  @@index([opportunityId])
+  @@map("interactions")
+}
+
+enum InteractionType {
+  EMAIL
+  CALL
+  MEETING
+  NOTE
+  TASK
+}
+
+model AutomationRule {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  trigger     String
+  conditions  Json
+  actions     Json
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("automation_rules")
+}
