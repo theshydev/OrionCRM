@@ -1,8 +1,19 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Users, GitBranch, Target, Settings } from 'lucide-react';
+import {
+  BarChart3,
+  Bot,
+  GitBranch,
+  HelpCircle,
+  LogOut,
+  MessageSquare,
+  Rocket,
+  Users,
+  Workflow,
+} from 'lucide-react';
 
 interface NavItem {
   name: string;
@@ -10,18 +21,25 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const navigation: NavItem[] = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Leads', href: '/leads', icon: Users },
+const crmNavigation: NavItem[] = [
+  { name: 'Overview', href: '/', icon: BarChart3 },
+  { name: 'Contacts', href: '/leads', icon: Users },
+  { name: 'Opportunities', href: '/opportunities', icon: Rocket },
   { name: 'Pipeline', href: '/pipeline', icon: GitBranch },
-  { name: 'Opportunities', href: '/opportunities', icon: Target },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Analytics', href: '#', icon: Workflow },
 ];
 
 export default function Sidebar(): React.ReactElement {
   const pathname = usePathname();
+  const isHome = pathname === '/';
+  const showSettingsNav = pathname.startsWith('/settings');
+
+  if (isHome) {
+    return <></>;
+  }
 
   const isActiveLink = (href: string): boolean => {
+    if (href === '#') return false;
     if (href === '/') {
       return pathname === '/';
     }
@@ -29,51 +47,134 @@ export default function Sidebar(): React.ReactElement {
   };
 
   return (
-    <aside className="w-64 bg-navy-900 border-r border-navy-800 flex flex-col">
-      {/* Header */}
-      <div className="p-6 border-b border-navy-800">
-        <h1 className="text-2xl font-bold text-white">Orion CRM</h1>
-        <p className="text-gray-400 text-sm mt-1">Customer Relationship</p>
+    <aside className="w-[260px] min-h-screen flex flex-col bg-[#040f2a] border-r border-[#13203d]">
+      <div className="px-6 py-6 flex items-center gap-3 border-b border-[#13203d]">
+        <div className="relative w-9 h-9 flex-shrink-0 rounded-lg overflow-hidden">
+          <Image src="/orbit-logo.png" alt="Orion" fill className="object-cover" />
+        </div>
+        <div>
+          <span className="text-white font-semibold text-xl leading-none">Orion CRM</span>
+          <p className="text-[10px] tracking-[0.16em] uppercase text-[#6e82a8] mt-0.5">Intelligent Partner</p>
+        </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-1">
-        {navigation.map((item) => {
+      <nav className="px-3 py-5 space-y-1">
+        {crmNavigation.map((item) => {
           const Icon = item.icon;
           const isActive = isActiveLink(item.href);
+          const isDisabled = item.href === '#';
+
+          if (isDisabled) {
+            return (
+              <div
+                key={item.name}
+                className="relative flex items-center gap-3 px-4 py-3 rounded-lg text-[#90a5cc]"
+              >
+                <Icon className="w-4 h-4 text-[#8092b5]" />
+                <span className="text-[17px]">{item.name}</span>
+              </div>
+            );
+          }
 
           return (
             <Link
               key={item.name}
               href={item.href}
               className={`
-                flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200
-                ${
-                  isActive
-                    ? 'bg-blue-600 text-white shadow-lg'
-                    : 'text-gray-300 hover:bg-navy-800 hover:text-white'
-                }
+                relative flex items-center gap-3 px-4 py-3 rounded-lg group
+                ${isActive ? 'bg-[#11254b] text-[#b084ff]' : 'text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d4e0ff]'}
               `}
               aria-current={isActive ? 'page' : undefined}
             >
-              <Icon className="w-5 h-5 flex-shrink-0" />
-              <span className="font-medium">{item.name}</span>
+              {isActive ? <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-10 rounded-l bg-[#b084ff]" /> : null}
+              <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#b084ff]' : 'text-[#8092b5] group-hover:text-[#d4e0ff]'}`} />
+              <span className="text-[17px] font-medium">{item.name}</span>
             </Link>
           );
         })}
+
+        {showSettingsNav ? (
+          <Link
+            href="/settings"
+            className="relative flex items-center gap-3 px-4 py-3 rounded-lg bg-[#11254b] text-[#b084ff]"
+            aria-current="page"
+          >
+            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-10 rounded-l bg-[#b084ff]" />
+            <Bot className="w-4 h-4" />
+            <span className="text-[17px] font-medium">Ask Orion</span>
+          </Link>
+        ) : null}
       </nav>
 
-      {/* User Profile Footer */}
-      <div className="p-4 border-t border-navy-800">
-        <div className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-navy-800 transition-colors duration-200">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
-            AU
+      <div className="flex-1 px-4">
+        {pathname.startsWith('/leads') ? (
+          <div className="rounded-xl border border-[#1a2d52] bg-[#0a1f41] p-4 text-[#b9c8e6]">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#7f90b3] mb-2">Feature Spotlight</p>
+            <p className="text-lg font-semibold text-white">Automated Capture</p>
+            <p className="text-sm text-[#9db0d5] mt-2 leading-6">Orion is currently syncing leads from 14 active channels.</p>
+            <button
+              type="button"
+              className="mt-4 w-full rounded-lg bg-[#142a52] text-[#be9cff] py-2 text-sm font-semibold hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+            >
+              Manage Sync
+            </button>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-white truncate">Admin User</p>
-            <p className="text-xs text-gray-400 truncate">admin@example.com</p>
+        ) : null}
+
+        {pathname.startsWith('/opportunities') ? (
+          <div className="rounded-xl border border-[#1a2d52] bg-[#0a1f41] p-4 text-[#b9c8e6]">
+            <p className="text-sm text-[#9db0d5] mb-3">Need assistance?</p>
+            <button
+              type="button"
+              className="w-full rounded-lg bg-[#b084ff] text-[#220f47] py-2.5 text-sm font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+            >
+              Ask Orion
+            </button>
           </div>
-        </div>
+        ) : null}
+
+        {pathname.startsWith('/pipeline') ? (
+          <button
+            type="button"
+            className="w-full mt-auto rounded-2xl bg-[#b084ff] text-[#220f47] py-4 text-base font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+          >
+            Ask Orion
+          </button>
+        ) : null}
+      </div>
+
+      <div className="px-4 py-4 border-t border-[#13203d] space-y-1">
+        <button
+          type="button"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d4e0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+        >
+          <HelpCircle className="w-4 h-4" />
+          <span className="text-[17px]">Help</span>
+        </button>
+        <button
+          type="button"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d4e0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+        >
+          <LogOut className="w-4 h-4" />
+          <span className="text-[17px]">Logout</span>
+        </button>
+
+        {pathname.startsWith('/settings') ? (
+          <button
+            type="button"
+            className="mt-2 w-full rounded-lg bg-[#152b53] py-2 text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+          >
+            Upgrade Plan
+          </button>
+        ) : null}
+
+        <button
+          type="button"
+          className="w-full rounded-lg bg-[#152b53] py-2 text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+        >
+          <MessageSquare className="inline w-4 h-4 mr-2" />
+          Contact
+        </button>
       </div>
     </aside>
   );

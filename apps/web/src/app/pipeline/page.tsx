@@ -1,48 +1,92 @@
 'use client';
 
-/**
- * Pipeline Page
- * Displays sales pipeline stages in a kanban-style board
- */
+import { Bell, Mic, Settings, UserCircle2, Zap } from 'lucide-react';
 
-interface PipelineColumnProps {
-  title: string;
-  count: number;
-}
-
-function PipelineColumn({ title, count }: PipelineColumnProps): React.ReactElement {
+function DealCard({
+  name,
+  value,
+  probability,
+  note,
+  highlighted,
+}: {
+  name: string;
+  value: string;
+  probability: number;
+  note?: string;
+  highlighted?: boolean;
+}): React.ReactElement {
   return (
-    <div className="bg-navy-900 rounded-lg border border-navy-800 hover:border-navy-700 transition-colors">
-      <div className="p-4 border-b border-navy-800">
-        <h3 className="text-white font-semibold">{title}</h3>
-        <p className="text-gray-400 text-sm mt-1">{count} opportunities</p>
+    <article
+      className={`rounded-xl border p-4 ${
+        highlighted ? 'bg-[#12305c] border-[#36548a]' : 'bg-[#081b3a] border-[#15284b]'
+      }`}
+    >
+      <div className="flex items-start justify-between mb-4">
+        <p className="text-3xl font-semibold text-white leading-tight">{name}</p>
+        <p className="text-[#b084ff] font-semibold text-3xl">{value}</p>
       </div>
-      <div className="p-4">
-        <p className="text-gray-500 text-sm text-center py-12">No opportunities in this stage</p>
+      <p className="text-xs uppercase tracking-[0.14em] text-[#8da2cb] mb-2">Win Probability</p>
+      <p className="text-[#b9c9e6] mb-3">{probability}%</p>
+      <div className="h-2 rounded-full bg-[#0a1a34] overflow-hidden mb-3">
+        <div className="h-full rounded-full bg-[#b084ff]" style={{ width: `${probability}%` }} />
       </div>
-    </div>
+      {note ? <p className="text-sm text-[#8fead9]">{note}</p> : null}
+    </article>
   );
 }
 
 export default function PipelinePage(): React.ReactElement {
-  const stages = [
-    { title: 'Prospecting', count: 12 },
-    { title: 'Qualification', count: 8 },
-    { title: 'Proposal', count: 5 },
-    { title: 'Negotiation', count: 3 },
-  ];
-
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-white mb-2">Sales Pipeline</h1>
-        <p className="text-gray-400">Visualize and manage your sales pipeline</p>
-      </div>
+    <div className="min-h-screen bg-[#020d24] text-[#d5e2ff] px-8 pt-5 pb-8">
+      <header className="h-14 border-b border-[#13203d] flex items-center justify-between mb-8">
+        <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</button>
+          <button type="button" className="text-[#efe7ff] border-b-2 border-[#b084ff] pb-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</button>
+        </nav>
+        <div className="flex items-center gap-4 text-[#93a6cc]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></button>
+          <button type="button" className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
+          <button type="button" className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+        </div>
+      </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {stages.map((stage) => (
-          <PipelineColumn key={stage.title} title={stage.title} count={stage.count} />
-        ))}
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-3 gap-5">
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-4xl font-semibold text-white flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#8ea2c8]" />Lead In</h2>
+              <span className="w-7 h-7 rounded bg-[#10264a] flex items-center justify-center text-[#8ea2c8]">3</span>
+            </div>
+            <div className="space-y-4">
+              <DealCard name="Marcus Chen" value="$45,000" probability={32} note="AI: High Velocity Lead" />
+              <DealCard name="Elena Rodriguez" value="$12,400" probability={18} />
+            </div>
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-4xl font-semibold text-white flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#b084ff]" />Qualified</h2>
+              <span className="w-7 h-7 rounded bg-[#10264a] flex items-center justify-center text-[#8ea2c8]">2</span>
+            </div>
+            <DealCard name="Julian Vance" value="$89,000" probability={64} note="Predicted Upsell: Cloud Expansion" highlighted />
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-4xl font-semibold text-white flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#b084ff]" />Proposal</h2>
+              <span className="w-7 h-7 rounded bg-[#10264a] flex items-center justify-center text-[#8ea2c8]">1</span>
+            </div>
+            <DealCard name="Sarah Jenkins" value="$120,500" probability={78} />
+          </section>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-[#17305a] bg-[#0b2247]/95 backdrop-blur px-5 py-3 flex items-center gap-4 shadow-[0_20px_40px_rgba(4,10,24,0.5)] max-w-3xl">
+          <div className="w-9 h-9 rounded-lg bg-[#9f74ff] text-[#220d46] flex items-center justify-center"><Zap className="w-4 h-4" /></div>
+          <p className="text-[#8fa5cf] flex-1">Ask Orion to predict upsell for specific leads...</p>
+          <button type="button" className="w-10 h-10 rounded-full bg-[#1a345f] text-[#9ec9df] hover:bg-[#244676] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]" aria-label="Voice input"><Mic className="w-4 h-4 mx-auto" /></button>
+        </div>
       </div>
     </div>
   );

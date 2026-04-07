@@ -1,51 +1,131 @@
 'use client';
 
-import { useState } from 'react';
-import { Plus, Search, Filter } from 'lucide-react';
+import { Bell, Calendar, Clock3, Filter, Mail, MoreVertical, Search, Settings, Sparkles, UserCircle2, Zap } from 'lucide-react';
 
-/**
- * Leads Page
- * Displays a list of all leads with filtering and search capabilities
- */
+const rows = [
+  { initials: 'SM', name: 'Sarah Mitchell', company: 'Global Nexus Corp', score: 98, status: 'Interested', action: 'Schedule follow-up call' },
+  { initials: 'JK', name: 'Julian Kross', company: 'Apex Venture Group', score: 82, status: 'Contacted', action: 'Send pricing deck' },
+  { initials: 'EA', name: 'Elena Aris', company: 'EcoSystems Intl.', score: 74, status: 'Nurturing', action: 'Wait 48h for reply' },
+  { initials: 'DW', name: 'David Wu', company: 'Nebula Soft', score: 92, status: 'Interested', action: 'Personalize demo invitation' },
+];
+
 export default function LeadsPage(): React.ReactElement {
-  const [searchQuery, setSearchQuery] = useState('');
-
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
+    <div className="min-h-screen bg-[#020d24] text-[#d5e2ff] px-8 pt-5 pb-8">
+      <header className="h-14 border-b border-[#13203d] flex items-center justify-between mb-8">
+        <div className="w-[280px] relative">
+          <Search className="w-4 h-4 text-[#7288b3] absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            defaultValue="Search leads or contacts..."
+            className="w-full rounded-xl border border-[#15284b] bg-[#081c3d] py-2.5 pl-9 pr-3 text-sm text-[#8ea2c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+          />
+        </div>
+        <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</button>
+          <button type="button" className="text-[#efe7ff] border-b-2 border-[#b084ff] pb-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</button>
+        </nav>
+        <div className="flex items-center gap-4 text-[#93a6cc]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></button>
+          <button type="button" className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
+          <button type="button" className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+        </div>
+      </header>
+
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-start justify-between mb-5">
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">Leads</h1>
-            <p className="text-gray-400">Manage and track your sales leads</p>
+            <h1 className="text-5xl font-semibold text-white">Leads &amp; Contacts</h1>
+            <p className="text-3xl text-[#90a3c9] mt-2">Orion has identified <span className="text-[#b084ff] font-semibold">124</span> qualified opportunities in the last 24 hours.</p>
           </div>
-          <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg flex items-center gap-2 transition-colors duration-200">
-            <Plus className="w-5 h-5" />
-            New Lead
-          </button>
+          <div className="flex gap-3 mt-2">
+            <button type="button" className="px-6 py-3 rounded-xl bg-[#0e2447] border border-[#1c3260] text-white font-semibold hover:bg-[#14315f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Filter className="inline w-4 h-4 mr-2" />High Score</button>
+            <button type="button" className="px-6 py-3 rounded-xl bg-[#141f3e] border border-[#1c3260] text-white font-semibold hover:bg-[#1a2852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Clock3 className="inline w-4 h-4 mr-2" />Recent Activity</button>
+          </div>
         </div>
 
-        {/* Search and Filter Bar */}
-        <div className="flex gap-4">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-3 text-gray-500 w-5 h-5" />
-            <input
-              type="text"
-              placeholder="Search leads by name or email..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-navy-900 border border-navy-800 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-600 transition-colors"
-            />
+        <section className="rounded-xl border border-[#13284d] bg-[#051634] overflow-hidden mb-6">
+          <div className="grid grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] px-6 py-4 text-xs uppercase tracking-[0.14em] text-[#7990bc] border-b border-[#13284d]">
+            <span>Lead Name</span>
+            <span>AI Score</span>
+            <span>Source</span>
+            <span>Status</span>
+            <span>Next Action</span>
+            <span>Action</span>
           </div>
-          <button className="px-4 py-2 bg-navy-900 border border-navy-800 rounded-lg text-gray-300 hover:text-white hover:border-navy-700 flex items-center gap-2 transition-colors duration-200">
-            <Filter className="w-5 h-5" />
-            Filter
-          </button>
-        </div>
-      </div>
 
-      {/* Placeholder for leads list */}
-      <div className="bg-navy-900 rounded-lg p-12 border border-navy-800 text-center">
-        <p className="text-gray-400 text-lg">No leads added yet. Create your first lead to get started.</p>
+          {rows.map((row) => (
+            <div key={row.name} className="grid grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] px-6 py-5 border-b border-[#102548] last:border-b-0 items-center">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-xl bg-[#11284d] text-[#b084ff] font-semibold flex items-center justify-center">{row.initials}</div>
+                <div>
+                  <p className="text-3xl font-semibold text-white leading-tight">{row.name}</p>
+                  <p className="text-[#8096c0] text-[15px]">{row.company}</p>
+                </div>
+              </div>
+
+              <div>
+                <span className="px-4 py-1.5 rounded-full bg-[#9f74ff] text-[#220d46] text-sm font-semibold inline-flex items-center gap-1">
+                  {row.score}
+                  <Zap className="w-3 h-3" />
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 text-[#9fb2d8]">
+                <button type="button" className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Mail className="w-4 h-4" /></button>
+                <button type="button" className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Calendar className="w-4 h-4" /></button>
+              </div>
+
+              <div>
+                <span className="px-3 py-1 rounded-full text-xs uppercase tracking-[0.12em] bg-[#11353e] text-[#8fead9]">{row.status}</span>
+              </div>
+
+              <div className="text-[15px] text-[#aec0e3]">{row.action}</div>
+
+              <div>
+                <button type="button" className="text-[#8aa0cb] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><MoreVertical className="w-4 h-4" /></button>
+              </div>
+            </div>
+          ))}
+
+          <div className="flex items-center justify-between px-6 py-4 text-sm text-[#8096c0]">
+            <span>Showing 1 to 4 of 124 leads</span>
+            <div className="flex items-center gap-2">
+              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&lt;</button>
+              <button type="button" className="w-8 h-8 rounded bg-[#9f74ff] text-[#220d46] font-semibold">1</button>
+              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">2</button>
+              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <div className="grid grid-cols-[2fr_0.9fr] gap-5">
+          <section className="rounded-xl border border-[#13284d] bg-[#04142e] p-6">
+            <h2 className="text-4xl font-semibold text-white mb-5">Capture Activity</h2>
+            <div className="h-[210px] flex items-end gap-3">
+              {[42, 64, 52, 78, 68, 90, 58].map((bar, idx) => (
+                <div key={bar + idx} className="flex-1 rounded-md" style={{ height: `${bar}%`, background: idx === 5 ? 'linear-gradient(180deg,#c29dff,#a777ff)' : '#0f2951' }} />
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#1a2d52] bg-[#0a1f42] p-6">
+            <Sparkles className="w-5 h-5 text-[#b084ff] mb-6" />
+            <h3 className="text-4xl font-semibold text-white mb-3">AI Predictor</h3>
+            <p className="text-3xl text-[#95a8d0] leading-8 mb-8">Conversion probability has increased by <span className="text-[#d6e6ff] font-semibold">12%</span> this week based on engagement patterns.</p>
+            <button type="button" className="w-full rounded-xl border border-[#294476] bg-[#152d56] py-3 text-white font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">View Forecast</button>
+            <button type="button" className="mt-3 rounded-lg bg-[#9f74ff]/20 text-[#b993ff] text-sm font-semibold py-2 px-5 hover:bg-[#9f74ff]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Ask</button>
+          </section>
+        </div>
+
+        <div className="sticky bottom-6 mt-6">
+          <div className="rounded-2xl border border-[#17305a] bg-[#0b2247]/95 backdrop-blur px-5 py-3 flex items-center gap-4 shadow-[0_20px_40px_rgba(4,10,24,0.5)]">
+            <div className="w-9 h-9 rounded-lg bg-[#b084ff] text-[#220d46] flex items-center justify-center"><Zap className="w-4 h-4" /></div>
+            <p className="text-[#8fa5cf]">Ask Orion to find high-value leads or draft an email...</p>
+          </div>
+        </div>
       </div>
     </div>
   );

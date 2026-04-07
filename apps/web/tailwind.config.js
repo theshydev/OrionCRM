@@ -8,6 +8,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        'hero-sub': 'hsl(var(--hero-sub))',
         navy: {
           50: '#f0f4f8',
           100: '#d9e2ec',

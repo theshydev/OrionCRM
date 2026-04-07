@@ -1,89 +1,131 @@
 'use client';
 
-import { useState } from 'react';
-import { Save } from 'lucide-react';
+import { Bell, Bot, Mail, Plus, Rocket, Settings, Sparkles, UserCircle2 } from 'lucide-react';
 
-/**
- * Settings Page
- * Allows users to configure CRM settings and preferences
- */
-export default function SettingsPage(): React.ReactElement {
-  const [isSaving, setIsSaving] = useState(false);
-
-  const handleSave = async () => {
-    setIsSaving(true);
-    // Settings would be saved to the API here
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSaving(false);
-  };
-
+function Toggle({ enabled }: { enabled: boolean }): React.ReactElement {
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-white mb-2">Settings</h1>
-        <p className="text-gray-400">Manage your CRM preferences and configuration</p>
-      </div>
+    <button
+      type="button"
+      className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#a777ff]' : 'bg-[#5d6b89]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]`}
+      aria-pressed={enabled}
+    >
+      <span className={`block w-5 h-5 rounded-full bg-white ${enabled ? 'ml-auto' : ''}`} />
+    </button>
+  );
+}
 
-      <div className="max-w-2xl space-y-6">
-        {/* General Settings */}
-        <div className="bg-navy-900 rounded-lg p-6 border border-navy-800">
-          <h2 className="text-xl font-semibold text-white mb-6">General Settings</h2>
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Company Name
-              </label>
-              <input
-                type="text"
-                className="w-full px-4 py-2 bg-navy-800 border border-navy-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
-                placeholder="Orion Corporation"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Time Zone
-              </label>
-              <select className="w-full px-4 py-2 bg-navy-800 border border-navy-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors">
-                <option>UTC - Coordinated Universal Time</option>
-                <option>EST - Eastern Standard Time</option>
-                <option>CST - Central Standard Time</option>
-                <option>PST - Pacific Standard Time</option>
-              </select>
-            </div>
+export default function SettingsPage(): React.ReactElement {
+  return (
+    <div className="min-h-screen bg-[#020d24] text-[#d5e2ff] px-8 pt-5 pb-8">
+      <header className="h-14 border-b border-[#13203d] flex items-center justify-between mb-8">
+        <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</button>
+        </nav>
+        <div className="flex items-center gap-4 text-[#93a6cc]">
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
+          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></button>
+          <button type="button" className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
+          <button type="button" className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+        </div>
+      </header>
+
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-start justify-between gap-6 mb-6">
+          <div>
+            <h1 className="text-6xl font-semibold text-white mb-3">Automation Settings</h1>
+            <p className="text-3xl text-[#96abd2] max-w-3xl">Configure your intelligent workspace. Orion AI orchestrates your lead lifecycle through proprietary machine learning models, ensuring no opportunity is missed.</p>
           </div>
+          <button type="button" className="rounded-2xl bg-[#b084ff] text-[#220d46] px-8 py-5 min-w-[250px] text-[17px] font-semibold flex items-center justify-center gap-3 hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"><Plus className="w-5 h-5" />Create Custom Rule</button>
         </div>
 
-        {/* API Configuration */}
-        <div className="bg-navy-900 rounded-lg p-6 border border-navy-800">
-          <h2 className="text-xl font-semibold text-white mb-6">API Configuration</h2>
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                API Endpoint
-              </label>
-              <input
-                type="url"
-                className="w-full px-4 py-2 bg-navy-800 border border-navy-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
-                placeholder="http://localhost:3001"
-                defaultValue="http://localhost:3001"
-              />
-              <p className="text-xs text-gray-400 mt-1">
-                The base URL for API requests. Make sure this matches your backend server.
-              </p>
+        <div className="grid grid-cols-[1.4fr_0.65fr] gap-6 mb-6">
+          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
+            <h2 className="text-5xl font-semibold text-white mb-4 flex items-center gap-3"><Sparkles className="w-6 h-6 text-[#89ecda]" />Ask Orion Intelligence</h2>
+            <p className="text-3xl text-[#95a8d0] leading-8 mb-5">The core logic of your CRM. Customize how the AI identifies Hot Opportunities based on behavioral patterns, historical conversion data, and semantic email analysis.</p>
+            <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.14em]">
+              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#8de9d7]">Sentiment Analysis</span>
+              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#b084ff]">Intent Mapping</span>
+              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#8de9d7]">Predictive Scoring</span>
             </div>
-          </div>
+          </section>
+
+          <section className="rounded-xl border-l-2 border-l-[#b084ff] border border-[#1a2c54] bg-[#081a38] p-6">
+            <p className="text-xs uppercase tracking-[0.2em] text-[#8ca0c9]">Automations Active</p>
+            <p className="text-8xl font-semibold text-[#b084ff] mt-2">12</p>
+            <p className="text-3xl text-[#95a8d0] mt-3">Saving your team approximately <span className="text-white font-semibold">34 hours</span> per week in manual entry.</p>
+          </section>
         </div>
 
-        {/* Save Button */}
-        <div className="flex justify-start">
-          <button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-600/50 text-white font-medium py-2 px-6 rounded-lg flex items-center gap-2 transition-colors duration-200"
-          >
-            <Save className="w-4 h-4" />
-            {isSaving ? 'Saving...' : 'Save Changes'}
-          </button>
+        <section className="mb-6">
+          <h3 className="text-4xl tracking-[0.14em] uppercase text-[#dde8ff] mb-4">Lead Capture Rules</h3>
+          <div className="rounded-xl border border-[#1a2c54] bg-[#051634]">
+            <div className="px-6 py-5 border-b border-[#12284f] flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-lg bg-[#0f2649] flex items-center justify-center"><Mail className="w-4 h-4 text-[#b084ff]" /></div>
+                <div>
+                  <p className="text-3xl font-semibold text-white">Email Lead Ingestion</p>
+                  <p className="text-[15px] text-[#95a8d0]">Automatically extract and create contact profiles from inbound business emails.</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="px-3 py-1 rounded-full text-xs bg-[#133843] text-[#89ecda]">Active</span>
+                <Toggle enabled />
+              </div>
+            </div>
+
+            <div className="px-6 py-5 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-lg bg-[#0f2649] flex items-center justify-center"><Bot className="w-4 h-4 text-[#b084ff]" /></div>
+                <div>
+                  <p className="text-3xl font-semibold text-white">Social Intent Sync</p>
+                  <p className="text-[15px] text-[#95a8d0]">Monitor LinkedIn mentions and direct messages for potential sales inquiries.</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="px-3 py-1 rounded-full text-xs bg-[#12284f] text-[#8ca0c9]">Inactive</span>
+                <Toggle enabled={false} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="grid grid-cols-2 gap-6">
+          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
+            <h4 className="text-4xl tracking-[0.12em] uppercase text-[#dde8ff] mb-4">AI Scoring Logic</h4>
+            <div className="space-y-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-3xl font-semibold text-white">Threshold Alert</p>
+                  <p className="text-[15px] text-[#95a8d0]">Notify team when lead score &gt; 85</p>
+                </div>
+                <Toggle enabled />
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-3xl font-semibold text-white">Decay Prevention</p>
+                  <p className="text-[15px] text-[#95a8d0]">Auto-flag leads untouched for 48h</p>
+                </div>
+                <Toggle enabled />
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
+            <h4 className="text-4xl tracking-[0.12em] uppercase text-[#dde8ff] mb-4">Outbound Automation</h4>
+            <div className="rounded-xl border border-[#1f3565] bg-[#081a38] p-5">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <p className="text-3xl font-semibold text-white">Smart Follow-up</p>
+                  <p className="text-[15px] text-[#95a8d0]">Trigger sequence after first contact if no reply within 3 days.</p>
+                </div>
+                <button type="button" className="w-8 h-8 rounded-full bg-[#b084ff] text-[#220d46] flex items-center justify-center hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">✓</button>
+              </div>
+              <p className="text-sm text-[#8ca0c9]">Active for 2 sequences</p>
+            </div>
+            <button type="button" className="mt-4 rounded-lg bg-[#152d56] border border-[#2a4578] py-2.5 px-4 text-white text-sm font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] inline-flex items-center gap-2"><Rocket className="w-4 h-4" />View Sequence</button>
+          </section>
         </div>
       </div>
     </div>
