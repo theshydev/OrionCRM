@@ -137,7 +137,7 @@ orion-crm/
    ```
 
    The application will be available at:
-   - **Web**: http://localhost:3000
+   - **Web**: https://orion-crm-web.vercel.app
    - **API**: http://localhost:3001
 
 ## Development
