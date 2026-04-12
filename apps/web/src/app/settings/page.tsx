@@ -1,11 +1,21 @@
 'use client';
 
+import Link from 'next/link';
+import { useState } from 'react';
 import { Bell, Bot, Mail, Plus, Rocket, Settings, Sparkles, UserCircle2 } from 'lucide-react';
+import { emitDemoAction } from '@/lib/demo-actions';
 
-function Toggle({ enabled }: { enabled: boolean }): React.ReactElement {
+function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: string }): React.ReactElement {
+  const [enabled, setEnabled] = useState(defaultEnabled);
+
   return (
     <button
       type="button"
+      onClick={() => {
+        const nextValue = !enabled;
+        setEnabled(nextValue);
+        emitDemoAction(`${label} ${nextValue ? 'enabled' : 'disabled'} (demo mode).`);
+      }}
       className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#a777ff]' : 'bg-[#5d6b89]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]`}
       aria-pressed={enabled}
     >
@@ -19,15 +29,15 @@ export default function SettingsPage(): React.ReactElement {
     <div className="min-h-screen bg-[#020d24] text-[#d5e2ff] px-8 pt-5 pb-8">
       <header className="h-14 border-b border-[#13203d] flex items-center justify-between mb-8">
         <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</button>
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</button>
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</button>
+          <Link href="/dashboard" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</Link>
+          <Link href="/leads" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</Link>
+          <Link href="/pipeline" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</Link>
         </nav>
         <div className="flex items-center gap-4 text-[#93a6cc]">
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></button>
-          <button type="button" className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
-          <button type="button" className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
+          <Link href="/settings" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></Link>
+          <button type="button" onClick={() => emitDemoAction('Lead creation form opened (demo mode).')} className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
+          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
         </div>
       </header>
 
@@ -37,7 +47,7 @@ export default function SettingsPage(): React.ReactElement {
             <h1 className="text-6xl font-semibold text-white mb-3">Automation Settings</h1>
             <p className="text-3xl text-[#96abd2] max-w-3xl">Configure your intelligent workspace. Orion AI orchestrates your lead lifecycle through proprietary machine learning models, ensuring no opportunity is missed.</p>
           </div>
-          <button type="button" className="rounded-2xl bg-[#b084ff] text-[#220d46] px-8 py-5 min-w-[250px] text-[17px] font-semibold flex items-center justify-center gap-3 hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"><Plus className="w-5 h-5" />Create Custom Rule</button>
+          <button type="button" onClick={() => emitDemoAction('Custom automation rule builder opened (demo mode).')} className="rounded-2xl bg-[#b084ff] text-[#220d46] px-8 py-5 min-w-[250px] text-[17px] font-semibold flex items-center justify-center gap-3 hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"><Plus className="w-5 h-5" />Create Custom Rule</button>
         </div>
 
         <div className="grid grid-cols-[1.4fr_0.65fr] gap-6 mb-6">
@@ -71,7 +81,7 @@ export default function SettingsPage(): React.ReactElement {
               </div>
               <div className="flex items-center gap-4">
                 <span className="px-3 py-1 rounded-full text-xs bg-[#133843] text-[#89ecda]">Active</span>
-                <Toggle enabled />
+                <Toggle defaultEnabled label="Email Lead Ingestion" />
               </div>
             </div>
 
@@ -85,7 +95,7 @@ export default function SettingsPage(): React.ReactElement {
               </div>
               <div className="flex items-center gap-4">
                 <span className="px-3 py-1 rounded-full text-xs bg-[#12284f] text-[#8ca0c9]">Inactive</span>
-                <Toggle enabled={false} />
+                <Toggle defaultEnabled={false} label="Social Intent Sync" />
               </div>
             </div>
           </div>
@@ -100,14 +110,14 @@ export default function SettingsPage(): React.ReactElement {
                   <p className="text-3xl font-semibold text-white">Threshold Alert</p>
                   <p className="text-[15px] text-[#95a8d0]">Notify team when lead score &gt; 85</p>
                 </div>
-                <Toggle enabled />
+                <Toggle defaultEnabled label="Threshold Alert" />
               </div>
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-3xl font-semibold text-white">Decay Prevention</p>
                   <p className="text-[15px] text-[#95a8d0]">Auto-flag leads untouched for 48h</p>
                 </div>
-                <Toggle enabled />
+                <Toggle defaultEnabled label="Decay Prevention" />
               </div>
             </div>
           </section>
@@ -120,11 +130,11 @@ export default function SettingsPage(): React.ReactElement {
                   <p className="text-3xl font-semibold text-white">Smart Follow-up</p>
                   <p className="text-[15px] text-[#95a8d0]">Trigger sequence after first contact if no reply within 3 days.</p>
                 </div>
-                <button type="button" className="w-8 h-8 rounded-full bg-[#b084ff] text-[#220d46] flex items-center justify-center hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">✓</button>
+                <button type="button" onClick={() => emitDemoAction('Smart follow-up sequence enabled (demo mode).')} className="w-8 h-8 rounded-full bg-[#b084ff] text-[#220d46] flex items-center justify-center hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">✓</button>
               </div>
               <p className="text-sm text-[#8ca0c9]">Active for 2 sequences</p>
             </div>
-            <button type="button" className="mt-4 rounded-lg bg-[#152d56] border border-[#2a4578] py-2.5 px-4 text-white text-sm font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] inline-flex items-center gap-2"><Rocket className="w-4 h-4" />View Sequence</button>
+            <Link href="/pipeline" className="mt-4 rounded-lg bg-[#152d56] border border-[#2a4578] py-2.5 px-4 text-white text-sm font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] inline-flex items-center gap-2"><Rocket className="w-4 h-4" />View Sequence</Link>
           </section>
         </div>
       </div>

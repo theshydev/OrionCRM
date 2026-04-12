@@ -61,6 +61,50 @@ export default function Home(): React.ReactElement {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const replayTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startPlaybackRef = useRef<(() => void) | null>(null);
+  const hasInitialFadeRef = useRef(false);
+  const isHeroBackgroundLockedRef = useRef(false);
+
+  const toggleHeroBackground = (event: React.MouseEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement;
+
+    if (target.closest('a, button, input, textarea, select, label')) {
+      return;
+    }
+
+    const videoEl = videoRef.current;
+
+    if (!videoEl) {
+      return;
+    }
+
+    const nextLocked = !isHeroBackgroundLockedRef.current;
+    isHeroBackgroundLockedRef.current = nextLocked;
+
+    if (replayTimeoutRef.current) {
+      clearTimeout(replayTimeoutRef.current);
+      replayTimeoutRef.current = null;
+    }
+
+    if (nextLocked) {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+
+      videoEl.pause();
+      videoEl.style.opacity = '0';
+      return;
+    }
+
+    // Resume immediately on first click after dark-lock.
+    hasInitialFadeRef.current = true;
+    videoEl.style.opacity = '1';
+
+    if (startPlaybackRef.current) {
+      startPlaybackRef.current();
+    }
+  };
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -83,16 +127,21 @@ export default function Home(): React.ReactElement {
         return;
       }
 
+      if (isHeroBackgroundLockedRef.current) {
+        videoEl.style.opacity = '0';
+        return;
+      }
+
       const currentTime = videoEl.currentTime;
-      const duration = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
       let nextOpacity = 1;
 
-      if (currentTime < 0.5) {
+      if (!hasInitialFadeRef.current && currentTime < 0.5) {
         nextOpacity = Math.max(currentTime / 0.5, 0);
       }
 
-      if (duration > 0 && duration - currentTime < 0.5) {
-        nextOpacity = Math.min(nextOpacity, Math.max((duration - currentTime) / 0.5, 0));
+      if (!hasInitialFadeRef.current && currentTime >= 0.5) {
+        hasInitialFadeRef.current = true;
+        nextOpacity = 1;
       }
 
       videoEl.style.opacity = String(nextOpacity);
@@ -100,12 +149,16 @@ export default function Home(): React.ReactElement {
     };
 
     const startPlayback = () => {
-      if (disposed) {
+      if (disposed || isHeroBackgroundLockedRef.current) {
         return;
       }
 
       videoEl.currentTime = 0;
-      videoEl.style.opacity = '0';
+
+      if (!hasInitialFadeRef.current) {
+        videoEl.style.opacity = '0';
+      }
+
       void videoEl.play().catch(() => {
         // Autoplay may be blocked; element stays ready for manual play.
       });
@@ -114,9 +167,14 @@ export default function Home(): React.ReactElement {
       rafRef.current = requestAnimationFrame(tickOpacity);
     };
 
+    startPlaybackRef.current = startPlayback;
+
     const handleEnded = () => {
+      if (isHeroBackgroundLockedRef.current) {
+        return;
+      }
+
       clearTick();
-      videoEl.style.opacity = '0';
 
       if (replayTimeoutRef.current) {
         clearTimeout(replayTimeoutRef.current);
@@ -124,7 +182,7 @@ export default function Home(): React.ReactElement {
 
       replayTimeoutRef.current = setTimeout(() => {
         startPlayback();
-      }, 100);
+      }, 50);
     };
 
     const handleLoadedMetadata = () => {
@@ -145,7 +203,10 @@ export default function Home(): React.ReactElement {
 
       if (replayTimeoutRef.current) {
         clearTimeout(replayTimeoutRef.current);
+        replayTimeoutRef.current = null;
       }
+
+      startPlaybackRef.current = null;
 
       videoEl.removeEventListener('ended', handleEnded);
       videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata);
@@ -154,18 +215,21 @@ export default function Home(): React.ReactElement {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <section className="relative z-10 flex min-h-screen flex-col overflow-visible">
+      <section
+        className="relative z-10 flex min-h-screen flex-col overflow-visible"
+        onClick={toggleHeroBackground}
+      >
         <video
           ref={videoRef}
           src={VIDEO_URL}
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           style={{ opacity: 0 }}
         />
 
-        <header className="w-full px-8 py-5">
+        <header className="relative z-[4] w-full px-8 py-5">
           <div className="flex w-full items-center justify-between gap-6">
             <Image
               src="/orbit-logo.png"
@@ -213,7 +277,7 @@ export default function Home(): React.ReactElement {
           <div className="mt-[3px] h-px w-full bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
         </header>
 
-        <div className="relative flex flex-1 items-center justify-center px-8">
+        <div className="relative z-[4] flex flex-1 items-center justify-center px-8">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[527px] w-[984px] -translate-x-1/2 -translate-y-1/2 bg-gray-950 opacity-90 blur-[82px]" />
 
           <div className="relative mx-auto w-full max-w-6xl">
@@ -237,15 +301,15 @@ export default function Home(): React.ReactElement {
             </p>
 
             <Link
-              href="/leads"
-              className="hero-secondary mt-[25px] rounded-full px-[29px] py-[24px] text-base font-medium"
+              href="/dashboard"
+              className="hero-secondary mt-[25px] inline-flex items-center rounded-full px-[29px] py-[24px] text-base font-medium"
             >
-              Schedule a Consult
+              Dashboard
             </Link>
           </div>
         </div>
 
-        <footer className="pb-10 px-8">
+        <footer className="relative z-[4] pb-10 px-8">
           <div className="mx-auto flex max-w-5xl items-center gap-12">
             <p className="shrink-0 text-sm text-foreground/50">
               Relied on by brands /

@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { Bell, Calendar, Clock3, Filter, Mail, MoreVertical, Search, Settings, Sparkles, UserCircle2, Zap } from 'lucide-react';
+import { emitDemoAction } from '@/lib/demo-actions';
 
 const rows = [
   { initials: 'SM', name: 'Sarah Mitchell', company: 'Global Nexus Corp', score: 98, status: 'Interested', action: 'Schedule follow-up call' },
@@ -22,15 +24,15 @@ export default function LeadsPage(): React.ReactElement {
           />
         </div>
         <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</button>
-          <button type="button" className="text-[#efe7ff] border-b-2 border-[#b084ff] pb-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</button>
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</button>
+          <Link href="/dashboard" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</Link>
+          <Link href="/leads" className="text-[#efe7ff] border-b-2 border-[#b084ff] pb-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</Link>
+          <Link href="/pipeline" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</Link>
         </nav>
         <div className="flex items-center gap-4 text-[#93a6cc]">
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
-          <button type="button" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></button>
-          <button type="button" className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
-          <button type="button" className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
+          <Link href="/settings" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></Link>
+          <button type="button" onClick={() => emitDemoAction('Lead creation form opened (demo mode).')} className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
+          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
         </div>
       </header>
 
@@ -41,8 +43,8 @@ export default function LeadsPage(): React.ReactElement {
             <p className="text-3xl text-[#90a3c9] mt-2">Orion has identified <span className="text-[#b084ff] font-semibold">124</span> qualified opportunities in the last 24 hours.</p>
           </div>
           <div className="flex gap-3 mt-2">
-            <button type="button" className="px-6 py-3 rounded-xl bg-[#0e2447] border border-[#1c3260] text-white font-semibold hover:bg-[#14315f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Filter className="inline w-4 h-4 mr-2" />High Score</button>
-            <button type="button" className="px-6 py-3 rounded-xl bg-[#141f3e] border border-[#1c3260] text-white font-semibold hover:bg-[#1a2852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Clock3 className="inline w-4 h-4 mr-2" />Recent Activity</button>
+            <button type="button" onClick={() => emitDemoAction('Lead table filtered to high AI score (demo mode).')} className="px-6 py-3 rounded-xl bg-[#0e2447] border border-[#1c3260] text-white font-semibold hover:bg-[#14315f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Filter className="inline w-4 h-4 mr-2" />High Score</button>
+            <button type="button" onClick={() => emitDemoAction('Lead table sorted by recent activity (demo mode).')} className="px-6 py-3 rounded-xl bg-[#141f3e] border border-[#1c3260] text-white font-semibold hover:bg-[#1a2852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Clock3 className="inline w-4 h-4 mr-2" />Recent Activity</button>
           </div>
         </div>
 
@@ -74,8 +76,8 @@ export default function LeadsPage(): React.ReactElement {
               </div>
 
               <div className="flex items-center gap-2 text-[#9fb2d8]">
-                <button type="button" className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Mail className="w-4 h-4" /></button>
-                <button type="button" className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Calendar className="w-4 h-4" /></button>
+                <button type="button" onClick={() => emitDemoAction(`Draft email prepared for ${row.name} (demo mode).`)} className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Mail className="w-4 h-4" /></button>
+                <button type="button" onClick={() => emitDemoAction(`Follow-up meeting scheduled with ${row.name} (demo mode).`)} className="w-9 h-9 rounded-lg bg-[#0f2649] flex items-center justify-center hover:bg-[#173563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Calendar className="w-4 h-4" /></button>
               </div>
 
               <div>
@@ -85,7 +87,7 @@ export default function LeadsPage(): React.ReactElement {
               <div className="text-[15px] text-[#aec0e3]">{row.action}</div>
 
               <div>
-                <button type="button" className="text-[#8aa0cb] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><MoreVertical className="w-4 h-4" /></button>
+                <button type="button" onClick={() => emitDemoAction(`More actions opened for ${row.name} (demo mode).`)} className="text-[#8aa0cb] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><MoreVertical className="w-4 h-4" /></button>
               </div>
             </div>
           ))}
@@ -93,10 +95,10 @@ export default function LeadsPage(): React.ReactElement {
           <div className="flex items-center justify-between px-6 py-4 text-sm text-[#8096c0]">
             <span>Showing 1 to 4 of 124 leads</span>
             <div className="flex items-center gap-2">
-              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&lt;</button>
-              <button type="button" className="w-8 h-8 rounded bg-[#9f74ff] text-[#220d46] font-semibold">1</button>
-              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">2</button>
-              <button type="button" className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&gt;</button>
+              <button type="button" onClick={() => emitDemoAction('Moved to previous lead page (demo mode).')} className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&lt;</button>
+              <button type="button" onClick={() => emitDemoAction('Viewing lead page 1 (demo mode).')} className="w-8 h-8 rounded bg-[#9f74ff] text-[#220d46] font-semibold">1</button>
+              <button type="button" onClick={() => emitDemoAction('Viewing lead page 2 (demo mode).')} className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">2</button>
+              <button type="button" onClick={() => emitDemoAction('Moved to next lead page (demo mode).')} className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&gt;</button>
             </div>
           </div>
         </section>
@@ -115,8 +117,8 @@ export default function LeadsPage(): React.ReactElement {
             <Sparkles className="w-5 h-5 text-[#b084ff] mb-6" />
             <h3 className="text-4xl font-semibold text-white mb-3">AI Predictor</h3>
             <p className="text-3xl text-[#95a8d0] leading-8 mb-8">Conversion probability has increased by <span className="text-[#d6e6ff] font-semibold">12%</span> this week based on engagement patterns.</p>
-            <button type="button" className="w-full rounded-xl border border-[#294476] bg-[#152d56] py-3 text-white font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">View Forecast</button>
-            <button type="button" className="mt-3 rounded-lg bg-[#9f74ff]/20 text-[#b993ff] text-sm font-semibold py-2 px-5 hover:bg-[#9f74ff]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Ask</button>
+            <Link href="/analytics" className="block w-full rounded-xl border border-[#294476] bg-[#152d56] py-3 text-center text-white font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">View Forecast</Link>
+            <button type="button" onClick={() => emitDemoAction('Orion generated lead recommendations (demo mode).')} className="mt-3 rounded-lg bg-[#9f74ff]/20 text-[#b993ff] text-sm font-semibold py-2 px-5 hover:bg-[#9f74ff]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Ask</button>
           </section>
         </div>
 

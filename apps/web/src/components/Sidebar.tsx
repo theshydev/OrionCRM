@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { emitDemoAction } from '@/lib/demo-actions';
 import {
   BarChart3,
   Bot,
@@ -22,11 +23,11 @@ interface NavItem {
 }
 
 const crmNavigation: NavItem[] = [
-  { name: 'Overview', href: '/', icon: BarChart3 },
+  { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
   { name: 'Contacts', href: '/leads', icon: Users },
   { name: 'Opportunities', href: '/opportunities', icon: Rocket },
   { name: 'Pipeline', href: '/pipeline', icon: GitBranch },
-  { name: 'Analytics', href: '#', icon: Workflow },
+  { name: 'Analytics', href: '/analytics', icon: Workflow },
 ];
 
 export default function Sidebar(): React.ReactElement {
@@ -34,12 +35,15 @@ export default function Sidebar(): React.ReactElement {
   const isHome = pathname === '/';
   const showSettingsNav = pathname.startsWith('/settings');
 
+  const showDemoMessage = (message: string): void => {
+    emitDemoAction(message);
+  };
+
   if (isHome) {
     return <></>;
   }
 
   const isActiveLink = (href: string): boolean => {
-    if (href === '#') return false;
     if (href === '/') {
       return pathname === '/';
     }
@@ -48,7 +52,10 @@ export default function Sidebar(): React.ReactElement {
 
   return (
     <aside className="w-[260px] min-h-screen flex flex-col bg-[#040f2a] border-r border-[#13203d]">
-      <div className="px-6 py-6 flex items-center gap-3 border-b border-[#13203d]">
+      <Link
+        href="/"
+        className="px-6 py-6 flex items-center gap-3 border-b border-[#13203d] hover:bg-[#081733] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+      >
         <div className="relative w-9 h-9 flex-shrink-0 rounded-lg overflow-hidden">
           <Image src="/orbit-logo.png" alt="Orion" fill className="object-cover" />
         </div>
@@ -56,25 +63,12 @@ export default function Sidebar(): React.ReactElement {
           <span className="text-white font-semibold text-xl leading-none">Orion CRM</span>
           <p className="text-[10px] tracking-[0.16em] uppercase text-[#6e82a8] mt-0.5">Intelligent Partner</p>
         </div>
-      </div>
+      </Link>
 
       <nav className="px-3 py-5 space-y-1">
         {crmNavigation.map((item) => {
           const Icon = item.icon;
           const isActive = isActiveLink(item.href);
-          const isDisabled = item.href === '#';
-
-          if (isDisabled) {
-            return (
-              <div
-                key={item.name}
-                className="relative flex items-center gap-3 px-4 py-3 rounded-lg text-[#90a5cc]"
-              >
-                <Icon className="w-4 h-4 text-[#8092b5]" />
-                <span className="text-[17px]">{item.name}</span>
-              </div>
-            );
-          }
 
           return (
             <Link
@@ -114,6 +108,7 @@ export default function Sidebar(): React.ReactElement {
             <p className="text-sm text-[#9db0d5] mt-2 leading-6">Orion is currently syncing leads from 14 active channels.</p>
             <button
               type="button"
+              onClick={() => showDemoMessage('Lead sync manager opened (demo mode).')}
               className="mt-4 w-full rounded-lg bg-[#142a52] text-[#be9cff] py-2 text-sm font-semibold hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
             >
               Manage Sync
@@ -126,6 +121,7 @@ export default function Sidebar(): React.ReactElement {
             <p className="text-sm text-[#9db0d5] mb-3">Need assistance?</p>
             <button
               type="button"
+              onClick={() => showDemoMessage('Orion assistant opened for this opportunity (demo mode).')}
               className="w-full rounded-lg bg-[#b084ff] text-[#220f47] py-2.5 text-sm font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
             >
               Ask Orion
@@ -136,6 +132,7 @@ export default function Sidebar(): React.ReactElement {
         {pathname.startsWith('/pipeline') ? (
           <button
             type="button"
+            onClick={() => showDemoMessage('Pipeline assistant launched (demo mode).')}
             className="w-full mt-auto rounded-2xl bg-[#b084ff] text-[#220f47] py-4 text-base font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
           >
             Ask Orion
@@ -146,6 +143,7 @@ export default function Sidebar(): React.ReactElement {
       <div className="px-4 py-4 border-t border-[#13203d] space-y-1">
         <button
           type="button"
+          onClick={() => showDemoMessage('Help center opened (demo mode).')}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d4e0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
         >
           <HelpCircle className="w-4 h-4" />
@@ -153,6 +151,7 @@ export default function Sidebar(): React.ReactElement {
         </button>
         <button
           type="button"
+          onClick={() => showDemoMessage('Logout simulation complete (demo mode).')}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d4e0ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
         >
           <LogOut className="w-4 h-4" />
@@ -162,6 +161,7 @@ export default function Sidebar(): React.ReactElement {
         {pathname.startsWith('/settings') ? (
           <button
             type="button"
+            onClick={() => showDemoMessage('Upgrade flow opened (demo mode).')}
             className="mt-2 w-full rounded-lg bg-[#152b53] py-2 text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
           >
             Upgrade Plan
@@ -170,6 +170,7 @@ export default function Sidebar(): React.ReactElement {
 
         <button
           type="button"
+          onClick={() => showDemoMessage('Contact panel opened (demo mode).')}
           className="w-full rounded-lg bg-[#152b53] py-2 text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
         >
           <MessageSquare className="inline w-4 h-4 mr-2" />
