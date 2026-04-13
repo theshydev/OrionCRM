@@ -20,13 +20,13 @@ const channelRows = [
 
 export default function AnalyticsPage(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[#020d24] px-8 pb-8 pt-6 text-[#d5e2ff]">
+    <div className="min-h-screen bg-[#020d24] px-4 pb-24 pt-6 text-[#d5e2ff] sm:px-6 lg:px-8 md:pb-8">
       <div className="mx-auto max-w-6xl">
         <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#13203d] pb-5">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#7f90b3]">Analytics</p>
-            <h1 className="mt-2 text-5xl font-semibold text-white">Revenue Analytics</h1>
-            <p className="mt-3 max-w-3xl text-lg leading-8 text-[#9fb2d8]">
+            <h1 className="mt-2 text-3xl font-semibold text-white sm:text-5xl">Revenue Analytics</h1>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-[#9fb2d8] sm:text-lg sm:leading-8">
               Track conversion performance, AI forecasting reliability, and channel efficiency across your CRM.
             </p>
           </div>
@@ -101,15 +101,15 @@ export default function AnalyticsPage(): React.ReactElement {
             </Link>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-[#1f3565]">
-            <div className="grid grid-cols-4 border-b border-[#1f3565] bg-[#061734] px-4 py-3 text-xs uppercase tracking-[0.14em] text-[#8da2cb]">
+          <div className="overflow-x-auto rounded-lg border border-[#1f3565]">
+            <div className="grid min-w-[540px] grid-cols-4 border-b border-[#1f3565] bg-[#061734] px-4 py-3 text-xs uppercase tracking-[0.14em] text-[#8da2cb]">
               <span>Channel</span>
               <span>Leads</span>
               <span>Conversion</span>
               <span>Quality</span>
             </div>
             {channelRows.map((row) => (
-              <div key={row.channel} className="grid grid-cols-4 border-b border-[#1a2f58] px-4 py-3 text-sm text-[#c5d3ef] last:border-b-0">
+              <div key={row.channel} className="grid min-w-[540px] grid-cols-4 border-b border-[#1a2f58] px-4 py-3 text-sm text-[#c5d3ef] last:border-b-0">
                 <span>{row.channel}</span>
                 <span>{row.leads}</span>
                 <span className="inline-flex items-center gap-1">

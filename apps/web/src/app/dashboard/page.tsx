@@ -46,13 +46,13 @@ const workspacePanels = [
 
 export default function DashboardPage(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[#020d24] px-8 pb-8 pt-6 text-[#d5e2ff]">
+    <div className="min-h-screen bg-[#020d24] px-4 pb-24 pt-6 text-[#d5e2ff] sm:px-6 lg:px-8 md:pb-8">
       <div className="mx-auto max-w-6xl">
         <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#13203d] pb-5">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-[#7f90b3]">Dashboard</p>
-            <h1 className="mt-2 text-5xl font-semibold text-white">CRM Command Center</h1>
-            <p className="mt-3 max-w-3xl text-lg leading-8 text-[#9fb2d8]">
+            <h1 className="mt-2 text-3xl font-semibold text-white sm:text-5xl">CRM Command Center</h1>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-[#9fb2d8] sm:text-lg sm:leading-8">
               One view of your full B2B revenue workflow: lead qualification, opportunity health,
               pipeline momentum, and automation performance powered by Orion AI.
             </p>
@@ -79,7 +79,7 @@ export default function DashboardPage(): React.ReactElement {
         <section className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
           <article className="rounded-xl border border-[#17305a] bg-[#081c3f] p-6">
             <p className="text-xs uppercase tracking-[0.16em] text-[#8da2cb]">AI Briefing</p>
-            <h2 className="mt-3 text-3xl font-semibold text-white">Today&apos;s Highest Impact Moves</h2>
+            <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">Today&apos;s Highest Impact Moves</h2>
             <ul className="mt-5 space-y-4 text-[#9fb2d8]">
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#89ecda]" />
@@ -116,7 +116,7 @@ export default function DashboardPage(): React.ReactElement {
         </section>
 
         <section>
-          <h2 className="mb-4 text-3xl font-semibold text-white">Workspace Modules</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-white sm:text-3xl">Workspace Modules</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {workspacePanels.map((panel) => {
               const Icon = panel.icon;

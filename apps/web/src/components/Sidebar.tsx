@@ -30,6 +30,8 @@ const crmNavigation: NavItem[] = [
   { name: 'Analytics', href: '/analytics', icon: Workflow },
 ];
 
+const mobileNavigation: NavItem[] = [...crmNavigation];
+
 export default function Sidebar(): React.ReactElement {
   const pathname = usePathname();
   const isHome = pathname === '/';
@@ -51,7 +53,8 @@ export default function Sidebar(): React.ReactElement {
   };
 
   return (
-    <aside className="w-[260px] min-h-screen flex flex-col bg-[#040f2a] border-r border-[#13203d]">
+    <>
+      <aside className="hidden w-[260px] min-h-screen flex-col border-r border-[#13203d] bg-[#040f2a] md:flex">
       <Link
         href="/"
         className="px-6 py-6 flex items-center gap-3 border-b border-[#13203d] hover:bg-[#081733] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
@@ -177,6 +180,30 @@ export default function Sidebar(): React.ReactElement {
           Contact
         </button>
       </div>
-    </aside>
+      </aside>
+
+      <nav className="fixed inset-x-0 bottom-0 z-[75] border-t border-[#13203d] bg-[#040f2a]/95 backdrop-blur md:hidden">
+        <div className="grid grid-cols-5">
+          {mobileNavigation.map((item) => {
+            const Icon = item.icon;
+            const isActive = isActiveLink(item.href);
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`flex flex-col items-center gap-1 px-1 py-2 text-[10px] font-medium leading-none ${
+                  isActive ? 'text-[#b084ff]' : 'text-[#90a5cc]'
+                }`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }

@@ -9,10 +9,14 @@ export const metadata: Metadata = {
   description: 'A modern CRM platform for managing leads and sales opportunities',
   keywords: ['CRM', 'sales', 'leads', 'opportunities'],
   authors: [{ name: 'Orion CRM Team' }],
+  manifest: '/manifest.webmanifest',
   icons: {
-    icon: [{ url: '/favicon.png', type: 'image/png' }],
+    icon: [
+      { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
     shortcut: '/favicon.png',
-    apple: '/favicon.png',
+    apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
   },
 };
 

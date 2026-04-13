@@ -13,9 +13,9 @@ const rows = [
 
 export default function LeadsPage(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[#020d24] text-[#d5e2ff] px-8 pt-5 pb-8">
-      <header className="h-14 border-b border-[#13203d] flex items-center justify-between mb-8">
-        <div className="w-[280px] relative">
+    <div className="min-h-screen bg-[#020d24] px-4 pb-24 pt-5 text-[#d5e2ff] sm:px-6 lg:px-8 md:pb-8">
+      <header className="mb-8 flex flex-col gap-4 border-b border-[#13203d] pb-4 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:pb-0">
+        <div className="relative w-full sm:w-[280px]">
           <Search className="w-4 h-4 text-[#7288b3] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -23,12 +23,12 @@ export default function LeadsPage(): React.ReactElement {
             className="w-full rounded-xl border border-[#15284b] bg-[#081c3d] py-2.5 pl-9 pr-3 text-sm text-[#8ea2c8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
           />
         </div>
-        <nav className="flex items-center gap-8 text-[15px] text-[#8ea2c8]">
+        <nav className="flex flex-wrap items-center gap-4 text-[15px] text-[#8ea2c8] sm:gap-8">
           <Link href="/dashboard" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</Link>
           <Link href="/leads" className="text-[#efe7ff] border-b-2 border-[#b084ff] pb-2 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</Link>
           <Link href="/pipeline" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</Link>
         </nav>
-        <div className="flex items-center gap-4 text-[#93a6cc]">
+        <div className="flex flex-wrap items-center gap-3 text-[#93a6cc] sm:gap-4">
           <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
           <Link href="/settings" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></Link>
           <button type="button" onClick={() => emitDemoAction('Lead creation form opened (demo mode).')} className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
@@ -37,19 +37,19 @@ export default function LeadsPage(): React.ReactElement {
       </header>
 
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-start justify-between mb-5">
+        <div className="mb-5 flex flex-col items-start justify-between gap-4 lg:flex-row">
           <div>
-            <h1 className="text-5xl font-semibold text-white">Leads &amp; Contacts</h1>
-            <p className="text-3xl text-[#90a3c9] mt-2">Orion has identified <span className="text-[#b084ff] font-semibold">124</span> qualified opportunities in the last 24 hours.</p>
+            <h1 className="text-3xl font-semibold text-white sm:text-5xl">Leads &amp; Contacts</h1>
+            <p className="mt-2 text-lg text-[#90a3c9] sm:text-3xl">Orion has identified <span className="text-[#b084ff] font-semibold">124</span> qualified opportunities in the last 24 hours.</p>
           </div>
-          <div className="flex gap-3 mt-2">
+          <div className="mt-2 flex flex-wrap gap-3">
             <button type="button" onClick={() => emitDemoAction('Lead table filtered to high AI score (demo mode).')} className="px-6 py-3 rounded-xl bg-[#0e2447] border border-[#1c3260] text-white font-semibold hover:bg-[#14315f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Filter className="inline w-4 h-4 mr-2" />High Score</button>
             <button type="button" onClick={() => emitDemoAction('Lead table sorted by recent activity (demo mode).')} className="px-6 py-3 rounded-xl bg-[#141f3e] border border-[#1c3260] text-white font-semibold hover:bg-[#1a2852] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Clock3 className="inline w-4 h-4 mr-2" />Recent Activity</button>
           </div>
         </div>
 
-        <section className="rounded-xl border border-[#13284d] bg-[#051634] overflow-hidden mb-6">
-          <div className="grid grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] px-6 py-4 text-xs uppercase tracking-[0.14em] text-[#7990bc] border-b border-[#13284d]">
+        <section className="mb-6 overflow-x-auto rounded-xl border border-[#13284d] bg-[#051634]">
+          <div className="grid min-w-[980px] grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] border-b border-[#13284d] px-6 py-4 text-xs uppercase tracking-[0.14em] text-[#7990bc]">
             <span>Lead Name</span>
             <span>AI Score</span>
             <span>Source</span>
@@ -59,11 +59,11 @@ export default function LeadsPage(): React.ReactElement {
           </div>
 
           {rows.map((row) => (
-            <div key={row.name} className="grid grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] px-6 py-5 border-b border-[#102548] last:border-b-0 items-center">
+            <div key={row.name} className="grid min-w-[980px] grid-cols-[2fr_1fr_1fr_1.2fr_1.5fr_0.5fr] items-center border-b border-[#102548] px-6 py-5 last:border-b-0">
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-xl bg-[#11284d] text-[#b084ff] font-semibold flex items-center justify-center">{row.initials}</div>
                 <div>
-                  <p className="text-3xl font-semibold text-white leading-tight">{row.name}</p>
+                  <p className="text-xl font-semibold leading-tight text-white sm:text-3xl">{row.name}</p>
                   <p className="text-[#8096c0] text-[15px]">{row.company}</p>
                 </div>
               </div>
@@ -92,7 +92,7 @@ export default function LeadsPage(): React.ReactElement {
             </div>
           ))}
 
-          <div className="flex items-center justify-between px-6 py-4 text-sm text-[#8096c0]">
+          <div className="flex min-w-[980px] items-center justify-between px-6 py-4 text-sm text-[#8096c0]">
             <span>Showing 1 to 4 of 124 leads</span>
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => emitDemoAction('Moved to previous lead page (demo mode).')} className="w-8 h-8 rounded bg-[#0d1e3c] hover:bg-[#142a52] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">&lt;</button>
@@ -103,9 +103,9 @@ export default function LeadsPage(): React.ReactElement {
           </div>
         </section>
 
-        <div className="grid grid-cols-[2fr_0.9fr] gap-5">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[2fr_0.9fr]">
           <section className="rounded-xl border border-[#13284d] bg-[#04142e] p-6">
-            <h2 className="text-4xl font-semibold text-white mb-5">Capture Activity</h2>
+            <h2 className="mb-5 text-2xl font-semibold text-white sm:text-4xl">Capture Activity</h2>
             <div className="h-[210px] flex items-end gap-3">
               {[42, 64, 52, 78, 68, 90, 58].map((bar, idx) => (
                 <div key={bar + idx} className="flex-1 rounded-md" style={{ height: `${bar}%`, background: idx === 5 ? 'linear-gradient(180deg,#c29dff,#a777ff)' : '#0f2951' }} />
@@ -115,14 +115,14 @@ export default function LeadsPage(): React.ReactElement {
 
           <section className="rounded-xl border border-[#1a2d52] bg-[#0a1f42] p-6">
             <Sparkles className="w-5 h-5 text-[#b084ff] mb-6" />
-            <h3 className="text-4xl font-semibold text-white mb-3">AI Predictor</h3>
-            <p className="text-3xl text-[#95a8d0] leading-8 mb-8">Conversion probability has increased by <span className="text-[#d6e6ff] font-semibold">12%</span> this week based on engagement patterns.</p>
+            <h3 className="mb-3 text-2xl font-semibold text-white sm:text-4xl">AI Predictor</h3>
+            <p className="mb-8 text-lg leading-8 text-[#95a8d0] sm:text-3xl">Conversion probability has increased by <span className="text-[#d6e6ff] font-semibold">12%</span> this week based on engagement patterns.</p>
             <Link href="/analytics" className="block w-full rounded-xl border border-[#294476] bg-[#152d56] py-3 text-center text-white font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">View Forecast</Link>
             <button type="button" onClick={() => emitDemoAction('Orion generated lead recommendations (demo mode).')} className="mt-3 rounded-lg bg-[#9f74ff]/20 text-[#b993ff] text-sm font-semibold py-2 px-5 hover:bg-[#9f74ff]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Ask</button>
           </section>
         </div>
 
-        <div className="sticky bottom-6 mt-6">
+        <div className="sticky bottom-20 mt-6 md:bottom-6">
           <div className="rounded-2xl border border-[#17305a] bg-[#0b2247]/95 backdrop-blur px-5 py-3 flex items-center gap-4 shadow-[0_20px_40px_rgba(4,10,24,0.5)]">
             <div className="w-9 h-9 rounded-lg bg-[#b084ff] text-[#220d46] flex items-center justify-center"><Zap className="w-4 h-4" /></div>
             <p className="text-[#8fa5cf]">Ask Orion to find high-value leads or draft an email...</p>
