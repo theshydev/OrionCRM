@@ -22,6 +22,76 @@ body {
   font-family: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
 }
 
+.workspace-layout {
+  background:
+    radial-gradient(980px 420px at 50% -6%, rgba(96, 74, 196, 0.24), transparent 62%),
+    radial-gradient(1100px 620px at 14% 8%, rgba(32, 91, 188, 0.2), transparent 66%),
+    radial-gradient(1200px 700px at 86% 110%, rgba(8, 33, 78, 0.34), transparent 72%),
+    #020723;
+}
+
+.workspace-shell {
+  background: transparent;
+}
+
+.orion-surface {
+  border: 1px solid rgba(120, 152, 204, 0.26);
+  background:
+    linear-gradient(168deg, rgba(122, 176, 255, 0.06) 0%, rgba(122, 176, 255, 0) 38%),
+    rgba(6, 24, 58, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 36px rgba(1, 8, 28, 0.42);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+.orion-surface-soft {
+  border: 1px solid rgba(124, 165, 230, 0.24);
+  background:
+    linear-gradient(170deg, rgba(167, 130, 255, 0.08) 0%, rgba(167, 130, 255, 0) 36%),
+    rgba(7, 28, 66, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 30px rgba(1, 8, 26, 0.32);
+  backdrop-filter: blur(14px) saturate(118%);
+}
+
+.orion-surface-soft:hover {
+  border-color: rgba(174, 146, 255, 0.46);
+}
+
+.orion-kpi-card {
+  border: 1px solid rgba(165, 201, 255, 0.26);
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(150, 210, 255, 0.24) 0%, rgba(150, 210, 255, 0) 58%),
+    radial-gradient(120% 130% at 100% 0%, rgba(173, 132, 255, 0.2) 0%, rgba(173, 132, 255, 0) 62%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 30%, rgba(7, 24, 58, 0.44) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 16px 36px rgba(1, 9, 27, 0.32);
+  backdrop-filter: blur(18px) saturate(120%);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orion-kpi-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(190, 162, 255, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 22px 44px rgba(1, 9, 27, 0.4);
+}
+
+.orion-water-card {
+  border: 1px solid rgba(124, 166, 232, 0.26);
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 30%, rgba(8, 31, 73, 0.46) 100%),
+    rgba(7, 30, 72, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 32px rgba(1, 8, 26, 0.38);
+  backdrop-filter: blur(20px) saturate(122%);
+}
+
 .font-headline {
   font-family: 'General Sans', 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
 }

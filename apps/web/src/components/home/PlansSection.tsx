@@ -13,7 +13,7 @@ export function PlansSection(): React.ReactElement {
           full conversational intelligence with Ask Orion.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link href="/settings" className="hero-secondary rounded-full px-6 py-3 text-sm font-medium">
+          <Link href="/plans" className="hero-secondary rounded-full px-6 py-3 text-sm font-medium">
             View Plan Options
           </Link>
           <Link href="/opportunities" className="hero-secondary rounded-full px-6 py-3 text-sm font-medium">

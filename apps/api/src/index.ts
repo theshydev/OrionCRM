@@ -8,11 +8,17 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { PrismaClient } from '@prisma/client';
+import 'dotenv/config';
 import { config, validateConfig } from './config/index.js';
 import { loggerConfig } from './config/logger.js';
 import { errorHandler } from './utils/errors.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerLeadRoutes } from './routes/leads.js';
+import { registerContactRoutes } from './routes/contacts.js';
+import { registerCompanyRoutes } from './routes/companies.js';
+import { registerOpportunityRoutes } from './routes/opportunities.js';
+import { registerPipelineStageRoutes } from './routes/pipelineStages.js';
+import { registerAskOrionRoutes } from './routes/askOrion.js';
 
 /**
  * Initialize and start the server
@@ -47,6 +53,11 @@ async function main(): Promise<void> {
     // Register routes
     await registerHealthRoutes(fastify, prisma);
     await registerLeadRoutes(fastify, prisma);
+    await registerContactRoutes(fastify, prisma);
+    await registerCompanyRoutes(fastify, prisma);
+    await registerOpportunityRoutes(fastify, prisma);
+    await registerPipelineStageRoutes(fastify, prisma);
+    await registerAskOrionRoutes(fastify, prisma);
 
     // Additional routes can be registered here in the future
 

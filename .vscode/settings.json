@@ -11,5 +11,8 @@
   },
   "editor.quickSuggestions": {
     "strings": true
-  }
+  },
+  "prisma.pinToPrisma6": true,
+  "prisma.scriptRunner": "pnpm",
+  "prisma.enableDiagnostics": false
 }

@@ -2,13 +2,12 @@
 
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Bot, BrainCircuit, CheckCircle2, GitBranch, Rocket, Settings2, Users } from 'lucide-react';
-import { emitDemoAction } from '@/lib/demo-actions';
 
 const metrics = [
-  { label: 'Active Leads', value: '124', delta: '+18% this week', tone: 'text-[#89ecda]' },
-  { label: 'Open Opportunities', value: '31', delta: '+6 net new', tone: 'text-[#b084ff]' },
-  { label: 'Forecasted Revenue', value: '$2.45M', delta: '+12% confidence shift', tone: 'text-[#9fd3ff]' },
-  { label: 'Automation Runs', value: '482', delta: '34h saved this week', tone: 'text-[#ffd39b]' },
+  { label: 'Active Leads', value: '124', delta: '+18% this week', tone: 'text-[#94e2d5]' },
+  { label: 'Open Opportunities', value: '31', delta: '+6 net new', tone: 'text-[#cba6f7]' },
+  { label: 'Forecasted Revenue', value: '$2.45M', delta: '+12% confidence shift', tone: 'text-[#89dceb]' },
+  { label: 'Automation Runs', value: '482', delta: '34h saved this week', tone: 'text-[#f9e2af]' },
 ];
 
 const workspacePanels = [
@@ -39,27 +38,27 @@ const workspacePanels = [
   {
     title: 'Automation Settings',
     description: 'Tune lead ingestion, scoring thresholds, and outbound sequence automation logic.',
-    href: '/settings',
+    href: '/automation-settings',
     icon: Settings2,
   },
 ];
 
 export default function DashboardPage(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[#020d24] px-4 pb-24 pt-6 text-[#d5e2ff] sm:px-6 lg:px-8 md:pb-8">
+    <div className="workspace-shell min-h-screen bg-transparent px-4 pb-24 pt-6 text-[#cdd6f4] sm:px-6 lg:px-8 md:pb-8">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#13203d] pb-5">
+        <header className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-[#454a66] pb-5">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#7f90b3]">Dashboard</p>
-            <h1 className="mt-2 text-3xl font-semibold text-white sm:text-5xl">CRM Command Center</h1>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-[#9fb2d8] sm:text-lg sm:leading-8">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#9399b2]">Dashboard</p>
+            <h1 className="mt-2 text-3xl font-semibold text-[#cdd6f4] sm:text-5xl">CRM Command Center</h1>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-[#a6adc8] sm:text-lg sm:leading-8">
               One view of your full B2B revenue workflow: lead qualification, opportunity health,
               pipeline momentum, and automation performance powered by Orion AI.
             </p>
           </div>
           <Link
             href="/leads"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#b084ff] px-5 py-3 text-sm font-semibold text-[#220d46] hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+            className="hero-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
           >
             Open Leads
             <ArrowRight className="h-4 w-4" />
@@ -68,55 +67,54 @@ export default function DashboardPage(): React.ReactElement {
 
         <section className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {metrics.map((metric) => (
-            <article key={metric.label} className="rounded-xl border border-[#17305a] bg-[#07193a] p-5">
-              <p className="text-xs uppercase tracking-[0.14em] text-[#86a0ce]">{metric.label}</p>
-              <p className="mt-3 text-4xl font-semibold text-white">{metric.value}</p>
+            <article key={metric.label} className="orion-kpi-card rounded-xl p-5">
+              <p className="text-xs uppercase tracking-[0.14em] text-[#9399b2]">{metric.label}</p>
+              <p className="mt-3 text-4xl font-semibold text-[#cdd6f4]">{metric.value}</p>
               <p className={`mt-2 text-sm ${metric.tone}`}>{metric.delta}</p>
             </article>
           ))}
         </section>
 
         <section className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <article className="rounded-xl border border-[#17305a] bg-[#081c3f] p-6">
-            <p className="text-xs uppercase tracking-[0.16em] text-[#8da2cb]">AI Briefing</p>
-            <h2 className="mt-3 text-2xl font-semibold text-white sm:text-3xl">Today&apos;s Highest Impact Moves</h2>
-            <ul className="mt-5 space-y-4 text-[#9fb2d8]">
+          <article className="orion-surface rounded-xl p-6">
+            <p className="text-xs uppercase tracking-[0.16em] text-[#a6adc8]">AI Briefing</p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">Today&apos;s Highest Impact Moves</h2>
+            <ul className="mt-5 space-y-4 text-[#a6adc8]">
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#89ecda]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#94e2d5]" />
                 <span>3 enterprise leads crossed score 90 and should receive priority outreach in the next 4 hours.</span>
               </li>
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#89ecda]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#94e2d5]" />
                 <span>One late-stage opportunity dropped 8 confidence points after legal concerns surfaced in last call notes.</span>
               </li>
               <li className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#89ecda]" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#94e2d5]" />
                 <span>Automation prevented 17 leads from decaying by triggering personalized follow-up sequences.</span>
               </li>
             </ul>
           </article>
 
-          <article className="rounded-xl border border-[#1a2d52] bg-[#0a1f42] p-6">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#b084ff]/20 text-[#b084ff]">
+          <article className="orion-surface rounded-xl p-6">
+            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#cba6f7]/20 text-[#cba6f7]">
               <BrainCircuit className="h-5 w-5" />
             </div>
-            <h3 className="text-2xl font-semibold text-white">Ask Orion</h3>
-            <p className="mt-3 text-sm leading-7 text-[#9fb2d8]">
+            <h3 className="text-2xl font-semibold text-[#cdd6f4]">Ask Orion</h3>
+            <p className="mt-3 text-sm leading-7 text-[#a6adc8]">
               Query portfolio risk, ask for prioritized deal actions, or generate follow-up messaging from CRM context.
             </p>
-            <button
-              type="button"
-              onClick={() => emitDemoAction('Orion assistant launched from dashboard (demo mode).')}
-              className="mt-5 inline-flex items-center gap-2 rounded-lg border border-[#2a4578] bg-[#152d56] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+            <Link
+              href="/ask-orion"
+              className="hero-secondary mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold"
             >
               <Bot className="h-4 w-4" />
               Launch Assistant
-            </button>
+            </Link>
           </article>
         </section>
 
         <section>
-          <h2 className="mb-4 text-2xl font-semibold text-white sm:text-3xl">Workspace Modules</h2>
+          <h2 className="mb-4 text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">Workspace Modules</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {workspacePanels.map((panel) => {
               const Icon = panel.icon;
@@ -125,14 +123,14 @@ export default function DashboardPage(): React.ReactElement {
                 <Link
                   key={panel.title}
                   href={panel.href}
-                  className="group rounded-xl border border-[#17305a] bg-[#061734] p-5 hover:bg-[#0a1f42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+                  className="orion-surface-soft group rounded-xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
                 >
-                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#11254b] text-[#b084ff]">
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#313244] text-[#cba6f7]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-xl font-semibold text-white">{panel.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#9fb2d8]">{panel.description}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#c6d5f3] group-hover:text-white">
+                  <h3 className="text-xl font-semibold text-[#cdd6f4]">{panel.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#a6adc8]">{panel.description}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#bac2de] group-hover:text-[#cdd6f4]">
                     Open module
                     <ArrowRight className="h-4 w-4" />
                   </span>
@@ -145,3 +143,8 @@ export default function DashboardPage(): React.ReactElement {
     </div>
   );
 }
+
+
+
+
+

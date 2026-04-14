@@ -13,7 +13,7 @@ export function PipelineItem({ stage, count, value }: PipelineItemProps) {
   return (
     <div className="bg-navy-800 rounded-lg p-4 hover:bg-navy-700 transition-colors">
       <div className="flex items-center justify-between mb-2">
-        <h3 className="font-medium text-white text-sm">{stage}</h3>
+        <h3 className="font-medium text-[#cdd6f4] text-sm">{stage}</h3>
         <span className="bg-blue-600/20 text-blue-400 px-2 py-1 rounded text-xs font-medium">
           {count}
         </span>
@@ -28,3 +28,5 @@ export function PipelineItem({ stage, count, value }: PipelineItemProps) {
     </div>
   );
 }
+
+

@@ -73,13 +73,13 @@ export function HeroSection({
               title={toggleLabel}
               className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60"
             >
-              <span className="absolute inset-0 rounded-full bg-gradient-to-br from-[#fcd34d]/80 via-[#a855f7]/70 to-[#6366f1]/80 opacity-80 blur-[1px] transition-opacity duration-200 group-hover:opacity-100" />
+              <span className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f9e2af]/80 via-[#cba6f7]/70 to-[#89b4fa]/80 opacity-80 blur-[1px] transition-opacity duration-200 group-hover:opacity-100" />
               <span className="absolute inset-[1.6px] rounded-full bg-black/55 backdrop-blur-sm" />
               <span
                 className={`absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/65 transition-opacity duration-200 ${isHeroBackgroundHidden ? 'opacity-55' : 'opacity-90'}`}
               />
               <span
-                className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#fcd34d] transition-transform duration-200 ${isHeroBackgroundHidden ? '-translate-y-1 opacity-55' : '-translate-y-[7px] opacity-100'}`}
+                className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#f9e2af] transition-transform duration-200 ${isHeroBackgroundHidden ? '-translate-y-1 opacity-55' : '-translate-y-[7px] opacity-100'}`}
               />
             </button>
 
@@ -147,7 +147,7 @@ export function HeroSection({
               className="bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  'linear-gradient(to left, #6366f1, #a855f7, #fcd34d)',
+                  'linear-gradient(to left, #89b4fa, #cba6f7, #f9e2af)',
               }}
             >
               AI
@@ -198,3 +198,6 @@ export function HeroSection({
     </section>
   );
 }
+
+
+

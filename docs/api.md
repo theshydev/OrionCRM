@@ -70,3 +70,30 @@ Planned resources in the same style:
 - `/api/companies`
 - `/api/opportunities`
 - `/api/pipeline-stages`
+
+## Ask Orion
+
+- `POST /api/ask-orion`
+
+Example request:
+
+```json
+{
+  "question": "What should I prioritize this week to increase conversion?",
+  "scope": "global"
+}
+```
+
+Example response shape:
+
+```json
+{
+  "success": true,
+  "data": {
+    "question": "...",
+    "answer": "Summary...",
+    "scope": "global"
+  },
+  "timestamp": "2026-04-14T00:00:00.000Z"
+}
+```

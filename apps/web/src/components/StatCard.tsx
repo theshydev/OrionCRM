@@ -18,7 +18,7 @@ export function StatCard({ title, value, change, icon }: StatCardProps) {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-gray-400 text-sm font-medium mb-2">{title}</p>
-          <p className="text-3xl font-bold text-white mb-2">{value}</p>
+          <p className="text-3xl font-bold text-[#cdd6f4] mb-2">{value}</p>
           {change && (
             <p className={`text-sm font-medium ${isPositive ? 'text-green-400' : 'text-red-400'}`}>
               {change}
@@ -30,3 +30,5 @@ export function StatCard({ title, value, change, icon }: StatCardProps) {
     </div>
   );
 }
+
+

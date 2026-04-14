@@ -2,7 +2,17 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Bell, Bot, Mail, Plus, Rocket, Settings, Sparkles, UserCircle2 } from 'lucide-react';
+import {
+  Bell,
+  Globe,
+  Lock,
+  Menu,
+  Settings,
+  SlidersHorizontal,
+  User,
+  UserCircle2,
+  X,
+} from 'lucide-react';
 import { emitDemoAction } from '@/lib/demo-actions';
 
 function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: string }): React.ReactElement {
@@ -16,7 +26,7 @@ function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: str
         setEnabled(nextValue);
         emitDemoAction(`${label} ${nextValue ? 'enabled' : 'disabled'} (demo mode).`);
       }}
-      className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#a777ff]' : 'bg-[#5d6b89]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]`}
+      className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#cba6f7]' : 'bg-[#7f849c]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]`}
       aria-pressed={enabled}
     >
       <span className={`block w-5 h-5 rounded-full bg-white ${enabled ? 'ml-auto' : ''}`} />
@@ -25,119 +35,161 @@ function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: str
 }
 
 export default function SettingsPage(): React.ReactElement {
+  const [isMobileHeaderMenuOpen, setIsMobileHeaderMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-[#020d24] px-4 pb-24 pt-5 text-[#d5e2ff] sm:px-6 lg:px-8 md:pb-8">
-      <header className="mb-8 flex flex-col gap-4 border-b border-[#13203d] pb-4 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:pb-0">
-        <nav className="flex flex-wrap items-center gap-4 text-[15px] text-[#8ea2c8] sm:gap-8">
-          <Link href="/dashboard" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Dashboard</Link>
-          <Link href="/leads" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Leads</Link>
-          <Link href="/pipeline" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">Pipeline</Link>
+    <div className="workspace-shell min-h-screen bg-transparent px-4 pb-24 pt-5 text-[#cdd6f4] sm:px-6 lg:px-8 md:pb-8">
+      <header className="mb-8 flex flex-col gap-4 border-b border-[#313244] pb-4 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:pb-0">
+        <nav className="flex flex-wrap items-center gap-4 text-[15px] text-[#a6adc8] sm:gap-8">
+          <Link href="/dashboard" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Dashboard</Link>
+          <Link href="/leads" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Leads</Link>
+          <Link href="/pipeline" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Pipeline</Link>
         </nav>
-        <div className="flex flex-wrap items-center gap-3 text-[#93a6cc] sm:gap-4">
-          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Bell className="w-4 h-4" /></button>
-          <Link href="/settings" className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><Settings className="w-4 h-4" /></Link>
-          <button type="button" onClick={() => emitDemoAction('Lead creation form opened (demo mode).')} className="rounded-xl bg-[#b084ff] text-[#250d49] px-5 py-2 font-semibold text-sm hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]">Add Lead</button>
-          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="w-8 h-8 rounded-full bg-[#193461] flex items-center justify-center hover:bg-[#1f3f73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"><UserCircle2 className="w-4 h-4" /></button>
+        <div className="relative flex flex-wrap items-center gap-3 text-[#a6adc8] sm:gap-4">
+          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></button>
+          <Link href="/automation-settings" className="hidden hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><SlidersHorizontal className="w-4 h-4" /></Link>
+          <Link href="/settings" className="hidden text-[#cdd6f4] hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><Settings className="w-4 h-4" /></Link>
+          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="hidden w-8 h-8 rounded-full bg-[#45475a] items-center justify-center hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:flex"><UserCircle2 className="w-4 h-4" /></button>
+          <button
+            type="button"
+            onClick={() => setIsMobileHeaderMenuOpen((value) => !value)}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#45475a] bg-[#313244] text-[#bac2de] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:hidden"
+            aria-label="Toggle quick menu"
+            aria-expanded={isMobileHeaderMenuOpen}
+          >
+            {isMobileHeaderMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+
+          {isMobileHeaderMenuOpen ? (
+            <div className="absolute right-0 top-11 z-20 w-52 rounded-lg border border-[#45475a] bg-[#1e1e2e] p-2 shadow-[0_16px_30px_rgba(2,8,24,0.55)] sm:hidden">
+              <Link
+                href="/automation-settings"
+                onClick={() => setIsMobileHeaderMenuOpen(false)}
+                className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-[#cdd6f4] hover:bg-[#313244]"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                Automation Settings
+              </Link>
+              <Link
+                href="/settings"
+                onClick={() => setIsMobileHeaderMenuOpen(false)}
+                className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-[#cdd6f4] hover:bg-[#313244]"
+              >
+                <Settings className="h-4 w-4" />
+                General Settings
+              </Link>
+            </div>
+          ) : null}
         </div>
       </header>
 
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6 flex flex-col items-start justify-between gap-6 xl:flex-row">
-          <div>
-            <h1 className="mb-3 text-3xl font-semibold text-white sm:text-5xl lg:text-6xl">Automation Settings</h1>
-            <p className="max-w-3xl text-lg text-[#96abd2] sm:text-2xl lg:text-3xl">Configure your intelligent workspace. Orion AI orchestrates your lead lifecycle through proprietary machine learning models, ensuring no opportunity is missed.</p>
-          </div>
-          <button type="button" onClick={() => emitDemoAction('Custom automation rule builder opened (demo mode).')} className="flex items-center justify-center gap-3 rounded-2xl bg-[#b084ff] px-6 py-4 text-base font-semibold text-[#220d46] hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99] sm:min-w-[250px] sm:px-8 sm:py-5 sm:text-[17px]"><Plus className="w-5 h-5" />Create Custom Rule</button>
+        <div className="mb-6">
+          <h1 className="text-3xl font-semibold text-[#cdd6f4] sm:text-5xl">General Settings</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-[#a6adc8] sm:text-lg sm:leading-8">
+            Manage user profile, workspace defaults, and app-level preferences. Automation rules are now in the dedicated Automation Settings page.
+          </p>
+          <Link
+            href="/automation-settings"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#45475a] bg-[#313244] px-4 py-2 text-sm font-semibold text-[#cdd6f4] hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            Open Automation Settings
+          </Link>
         </div>
-
-        <div className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.65fr]">
-          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
-            <h2 className="mb-4 flex items-center gap-3 text-2xl font-semibold text-white sm:text-4xl lg:text-5xl"><Sparkles className="w-6 h-6 text-[#89ecda]" />Ask Orion Intelligence</h2>
-            <p className="mb-5 text-lg leading-8 text-[#95a8d0] sm:text-2xl lg:text-3xl">The core logic of your CRM. Customize how the AI identifies Hot Opportunities based on behavioral patterns, historical conversion data, and semantic email analysis.</p>
-            <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.14em]">
-              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#8de9d7]">Sentiment Analysis</span>
-              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#b084ff]">Intent Mapping</span>
-              <span className="px-4 py-2 rounded-md border border-[#27406d] bg-[#0b2248] text-[#8de9d7]">Predictive Scoring</span>
-            </div>
-          </section>
-
-          <section className="rounded-xl border-l-2 border-l-[#b084ff] border border-[#1a2c54] bg-[#081a38] p-6">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#8ca0c9]">Automations Active</p>
-            <p className="mt-2 text-6xl font-semibold text-[#b084ff] sm:text-8xl">12</p>
-            <p className="mt-3 text-lg text-[#95a8d0] sm:text-2xl lg:text-3xl">Saving your team approximately <span className="text-white font-semibold">34 hours</span> per week in manual entry.</p>
-          </section>
-        </div>
-
-        <section className="mb-6">
-          <h3 className="mb-4 text-2xl tracking-[0.14em] uppercase text-[#dde8ff] sm:text-4xl">Lead Capture Rules</h3>
-          <div className="rounded-xl border border-[#1a2c54] bg-[#051634]">
-            <div className="flex flex-col items-start justify-between gap-4 border-b border-[#12284f] px-6 py-5 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#0f2649] flex items-center justify-center"><Mail className="w-4 h-4 text-[#b084ff]" /></div>
-                <div>
-                  <p className="text-2xl font-semibold text-white sm:text-3xl">Email Lead Ingestion</p>
-                  <p className="text-[15px] text-[#95a8d0]">Automatically extract and create contact profiles from inbound business emails.</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="px-3 py-1 rounded-full text-xs bg-[#133843] text-[#89ecda]">Active</span>
-                <Toggle defaultEnabled label="Email Lead Ingestion" />
-              </div>
-            </div>
-
-            <div className="flex flex-col items-start justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#0f2649] flex items-center justify-center"><Bot className="w-4 h-4 text-[#b084ff]" /></div>
-                <div>
-                  <p className="text-2xl font-semibold text-white sm:text-3xl">Social Intent Sync</p>
-                  <p className="text-[15px] text-[#95a8d0]">Monitor LinkedIn mentions and direct messages for potential sales inquiries.</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="px-3 py-1 rounded-full text-xs bg-[#12284f] text-[#8ca0c9]">Inactive</span>
-                <Toggle defaultEnabled={false} label="Social Intent Sync" />
-              </div>
-            </div>
-          </div>
-        </section>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
-            <h4 className="mb-4 text-2xl tracking-[0.12em] uppercase text-[#dde8ff] sm:text-4xl">AI Scoring Logic</h4>
+          <section className="rounded-xl border border-[#45475a] bg-[#1e1e2e] p-6">
+            <h2 className="mb-4 flex items-center gap-2 text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">
+              <User className="w-5 h-5 text-[#cba6f7]" />
+              User Profile
+            </h2>
+            <div className="space-y-4">
+              <div className="rounded-lg border border-[#45475a] bg-[#1e1e2e] p-4">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#a6adc8]">Display Name</p>
+                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">Orion Demo Admin</p>
+              </div>
+              <div className="rounded-lg border border-[#45475a] bg-[#1e1e2e] p-4">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#a6adc8]">Email</p>
+                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">admin@orioncrm.demo</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => emitDemoAction('Edit profile opened (demo mode).')}
+                className="rounded-lg bg-[#cba6f7] px-4 py-2 text-sm font-semibold text-[#11111b] hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
+              >
+                Edit Profile
+              </button>
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#45475a] bg-[#1e1e2e] p-6">
+            <h2 className="mb-4 flex items-center gap-2 text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">
+              <Globe className="w-5 h-5 text-[#94e2d5]" />
+              App Preferences
+            </h2>
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-2xl font-semibold text-white sm:text-3xl">Threshold Alert</p>
-                  <p className="text-[15px] text-[#95a8d0]">Notify team when lead score &gt; 85</p>
+                  <p className="text-lg font-semibold text-[#cdd6f4]">Email Notifications</p>
+                  <p className="text-sm text-[#a6adc8]">Get updates for new leads and opportunity changes.</p>
                 </div>
-                <Toggle defaultEnabled label="Threshold Alert" />
+                <Toggle defaultEnabled label="Email Notifications" />
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-2xl font-semibold text-white sm:text-3xl">Decay Prevention</p>
-                  <p className="text-[15px] text-[#95a8d0]">Auto-flag leads untouched for 48h</p>
+                  <p className="text-lg font-semibold text-[#cdd6f4]">Compact Table View</p>
+                  <p className="text-sm text-[#a6adc8]">Use denser rows in leads and analytics tables.</p>
                 </div>
-                <Toggle defaultEnabled label="Decay Prevention" />
+                <Toggle defaultEnabled={false} label="Compact Table View" />
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-lg font-semibold text-[#cdd6f4]">Demo Action Toasts</p>
+                  <p className="text-sm text-[#a6adc8]">Show in-app feedback when demo actions run.</p>
+                </div>
+                <Toggle defaultEnabled label="Demo Action Toasts" />
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#1a2c54] bg-[#0a1f42] p-6">
-            <h4 className="mb-4 text-2xl tracking-[0.12em] uppercase text-[#dde8ff] sm:text-4xl">Outbound Automation</h4>
-            <div className="rounded-xl border border-[#1f3565] bg-[#081a38] p-5">
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <p className="text-2xl font-semibold text-white sm:text-3xl">Smart Follow-up</p>
-                  <p className="text-[15px] text-[#95a8d0]">Trigger sequence after first contact if no reply within 3 days.</p>
-                </div>
-                <button type="button" onClick={() => emitDemoAction('Smart follow-up sequence enabled (demo mode).')} className="w-8 h-8 rounded-full bg-[#b084ff] text-[#220d46] flex items-center justify-center hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]">✓</button>
-              </div>
-              <p className="text-sm text-[#8ca0c9]">Active for 2 sequences</p>
+          <section className="rounded-xl border border-[#45475a] bg-[#1e1e2e] p-6 lg:col-span-2">
+            <h2 className="mb-4 flex items-center gap-2 text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">
+              <Lock className="w-5 h-5 text-[#cba6f7]" />
+              Security and Access
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <button
+                type="button"
+                onClick={() => emitDemoAction('Password reset requested (demo mode).')}
+                className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
+              >
+                Reset Password
+              </button>
+              <button
+                type="button"
+                onClick={() => emitDemoAction('2FA setup opened (demo mode).')}
+                className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
+              >
+                Configure 2FA
+              </button>
+              <button
+                type="button"
+                onClick={() => emitDemoAction('Session list opened (demo mode).')}
+                className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
+              >
+                Active Sessions
+              </button>
             </div>
-            <Link href="/pipeline" className="mt-4 rounded-lg bg-[#152d56] border border-[#2a4578] py-2.5 px-4 text-white text-sm font-semibold hover:bg-[#1a396b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] inline-flex items-center gap-2"><Rocket className="w-4 h-4" />View Sequence</Link>
           </section>
         </div>
       </div>
     </div>
   );
 }
+
+
+
+
+
+

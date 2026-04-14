@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body>
-        <div className="flex h-screen bg-[#0a0f1e]">
+        <div className="workspace-layout flex h-screen">
           <Sidebar />
           <main className="flex-1 overflow-y-auto">{children}</main>
         </div>
@@ -37,3 +37,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+

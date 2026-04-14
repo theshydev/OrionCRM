@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'A modern CRM platform for managing leads and sales opportunities',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0f1e',
-    theme_color: '#0a0f1e',
+    background_color: '#11111b',
+    theme_color: '#11111b',
     icons: [
       {
         src: '/icon-192.png',
@@ -30,3 +30,6 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
+
+
+

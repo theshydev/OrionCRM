@@ -22,7 +22,7 @@ export function ActivityItem({ title, description, time, type = 'task' }: Activi
     <div className="border-l-2 border-navy-800 pl-4">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className="font-medium text-white text-sm">{title}</h3>
+          <h3 className="font-medium text-[#cdd6f4] text-sm">{title}</h3>
           <p className="text-gray-400 text-xs mt-1">{description}</p>
         </div>
         <span className={`px-2.5 py-1 rounded text-xs font-medium ${typeColors[type]} whitespace-nowrap ml-2`}>
@@ -33,3 +33,5 @@ export function ActivityItem({ title, description, time, type = 'task' }: Activi
     </div>
   );
 }
+
+

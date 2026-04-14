@@ -105,3 +105,10 @@ export interface UpdateOpportunityRequest {
   expectedCloseDate?: string;
   closedAt?: string;
 }
+
+export type AskOrionScope = 'global' | 'leads' | 'opportunities' | 'pipeline';
+
+export interface AskOrionRequest {
+  question: string;
+  scope?: AskOrionScope;
+}

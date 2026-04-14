@@ -35,10 +35,14 @@ export default function DemoToast(): React.ReactElement {
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-[80]">
       {message ? (
-        <div className="rounded-xl border border-[#2a4578] bg-[#0b2247]/95 px-4 py-3 text-sm text-[#d5e2ff] shadow-[0_20px_40px_rgba(4,10,24,0.5)] backdrop-blur">
+        <div className="rounded-xl border border-[#45475a] bg-[#1e1e2e]/95 px-4 py-3 text-sm text-[#cdd6f4] shadow-[0_20px_40px_rgba(4,10,24,0.5)] backdrop-blur">
           {message}
         </div>
       ) : null}
     </div>
   );
 }
+
+
+
+
