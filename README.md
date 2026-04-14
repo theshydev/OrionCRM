@@ -138,7 +138,7 @@ orion-crm/
 
    The application will be available at:
    - **Web**: https://orion-crm-web.vercel.app
-   - **API**: http://localhost:3001
+   - **API**: https://orioncrm-ec0i.onrender.com
 
 ## Development
 
