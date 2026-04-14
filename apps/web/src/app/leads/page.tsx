@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -101,7 +101,7 @@ function toRecordDayKey(value: string): string | null {
   return toDayKey(parsed);
 }
 
-export default function LeadsPage(): React.ReactElement {
+function LeadsPageContent(): React.ReactElement {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -648,6 +648,22 @@ export default function LeadsPage(): React.ReactElement {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LeadsPage(): React.ReactElement {
+  return (
+    <Suspense
+      fallback={
+        <div className="workspace-shell min-h-screen bg-transparent px-4 pb-24 pt-5 text-[#cdd6f4] sm:px-6 lg:px-8 md:pb-8">
+          <div className="mx-auto max-w-6xl rounded-xl border border-[#45475a] bg-[#1e1e2e] p-6 text-[#a6adc8]">
+            Loading leads...
+          </div>
+        </div>
+      }
+    >
+      <LeadsPageContent />
+    </Suspense>
   );
 }
 
