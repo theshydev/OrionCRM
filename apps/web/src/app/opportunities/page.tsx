@@ -7,17 +7,16 @@ import {
   ChevronRight,
   Info,
   Menu,
-  Mic,
   MoreHorizontal,
-  SendHorizontal,
   Settings,
   SlidersHorizontal,
-  Sparkles,
+  Trash2,
   UserCircle2,
   X,
 } from 'lucide-react';
 import {
   createOpportunity,
+  deleteOpportunity,
   getCompanies,
   getContacts,
   getOpportunities,
@@ -28,6 +27,8 @@ import {
   type OpportunityRecord,
   type PipelineStageRecord,
 } from '@/lib/api';
+import AskOrionDock from '@/components/AskOrionDock';
+import WorkspaceTopNav from '@/components/WorkspaceTopNav';
 
 interface OpportunityFormState {
   title: string;
@@ -136,8 +137,8 @@ export default function OpportunitiesPage(): React.ReactElement {
   const [confidenceHistoryByOpportunity, setConfidenceHistoryByOpportunity] = useState<
     Record<string, string>
   >({});
-  const [isAskOrionExpanded, setIsAskOrionExpanded] = useState(false);
   const [isMobileHeaderMenuOpen, setIsMobileHeaderMenuOpen] = useState(false);
+  const [deletingOpportunityId, setDeletingOpportunityId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -306,14 +307,50 @@ export default function OpportunitiesPage(): React.ReactElement {
     setConfidenceInput(String(bounded));
   }
 
+  async function handleDeleteActiveOpportunity(): Promise<void> {
+    if (!activeOpportunity) {
+      return;
+    }
+
+    const shouldDelete = window.confirm(
+      `Delete opportunity ${activeOpportunity.title}? This action cannot be undone.`
+    );
+    if (!shouldDelete) {
+      return;
+    }
+
+    try {
+      setDeletingOpportunityId(activeOpportunity.id);
+      setSubmitMessage(null);
+
+      await deleteOpportunity(activeOpportunity.id);
+
+      setOpportunities((current) => {
+        const next = current.filter((item) => item.id !== activeOpportunity.id);
+        setActiveId(next[0]?.id ?? null);
+        return next;
+      });
+      setTotal((current) => Math.max(0, current - 1));
+      setSubmitMessage(`Opportunity ${activeOpportunity.title} deleted.`);
+    } catch (deleteError) {
+      setSubmitMessage(
+        deleteError instanceof Error ? deleteError.message : 'Failed to delete opportunity'
+      );
+    } finally {
+      setDeletingOpportunityId(null);
+    }
+  }
+
   return (
     <div className="workspace-shell min-h-screen bg-transparent px-4 pb-24 pt-5 text-[#cdd6f4] sm:px-6 lg:px-8 md:pb-8">
       <header className="mb-8 flex flex-col gap-4 border-b border-[#313244] pb-4 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:pb-0">
-        <nav className="flex flex-wrap items-center gap-4 text-[15px] text-[#a6adc8] sm:gap-8">
-          <Link href="/dashboard" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Dashboard</Link>
-          <Link href="/leads" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Leads</Link>
-          <Link href="/opportunities" className="text-[#cdd6f4] border-b-2 border-[#cba6f7] pb-2 hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Opportunities</Link>
-        </nav>
+        <WorkspaceTopNav
+          items={[
+            { label: 'Dashboard', href: '/dashboard' },
+            { label: 'Leads', href: '/leads' },
+            { label: 'Opportunities', href: '/opportunities' },
+          ]}
+        />
         <div className="relative flex flex-wrap items-center gap-3 text-[#a6adc8] sm:gap-4">
           <button type="button" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></button>
           <Link href="/automation-settings" className="hidden hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><SlidersHorizontal className="w-4 h-4" /></Link>
@@ -496,6 +533,16 @@ export default function OpportunitiesPage(): React.ReactElement {
                     ))}
                   </div>
                 ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => void handleDeleteActiveOpportunity()}
+                  disabled={deletingOpportunityId === activeOpportunity.id}
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg border border-[#5e3b52] bg-[#2a1a26] px-3 py-2 text-sm font-semibold text-[#f2a7bd] hover:bg-[#3a2230] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5bde6] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  {deletingOpportunityId === activeOpportunity.id ? 'Deleting...' : 'Delete Opportunity'}
+                </button>
               </div>
 
               <div className="w-full rounded-xl border border-[#45475a] bg-[#1e1e2e] p-6 xl:w-[320px]">
@@ -694,55 +741,10 @@ export default function OpportunitiesPage(): React.ReactElement {
               </div>
             </div>
 
-            <div className="sticky bottom-20 mt-6 flex justify-end md:bottom-6">
-              <div
-                className={`overflow-hidden rounded-2xl border border-[#45475a] bg-[#1e1e2e]/95 shadow-[0_20px_40px_rgba(4,10,24,0.5)] backdrop-blur transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isAskOrionExpanded
-                    ? 'w-full max-w-[760px] opacity-100 translate-y-0'
-                    : 'w-[170px] opacity-100 translate-y-0 shadow-[0_14px_30px_rgba(124,92,255,0.35)]'
-                }`}
-              >
-                {!isAskOrionExpanded ? (
-                  <button
-                    type="button"
-                    onClick={() => setIsAskOrionExpanded(true)}
-                    className="group flex h-12 w-full items-center gap-2 bg-[linear-gradient(135deg,#112a53,#0d2448)] px-3 text-[#cdd6f4] hover:bg-[linear-gradient(135deg,#143466,#0f2b57)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
-                    aria-label="Expand Ask Orion"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#6c7086] bg-[#173462] text-[#b4befe]">
-                      <Sparkles className="h-4 w-4" />
-                    </span>
-                    <span className="text-sm font-semibold tracking-[0.01em]">Ask Orion</span>
-                    <span className="ml-auto h-2.5 w-2.5 rounded-full bg-[#94e2d5] opacity-90 animate-[pulse_1.8s_ease-in-out_infinite]" />
-                  </button>
-                ) : (
-                  <div className="flex items-center gap-3 px-4 py-3">
-                    <Sparkles className="h-4 w-4 shrink-0 text-[#cba6f7]" />
-                    <p className="flex-1 text-sm text-[#a6adc8] opacity-100 transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                      Ask Orion about this deal... (e.g. what are the main risks? or draft an email)
-                    </p>
-                    <span className="text-[#a6adc8]" aria-hidden="true">
-                      <Mic className="h-4 w-4" />
-                    </span>
-                    <Link
-                      href="/ask-orion"
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#cba6f7] text-[#240e48] hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
-                      aria-label="Open Ask Orion"
-                    >
-                      <SendHorizontal className="h-4 w-4" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setIsAskOrionExpanded(false)}
-                      className="rounded-lg border border-[#45475a] bg-[#313244] px-2 py-1 text-xs font-semibold text-[#bac2de] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
-                      aria-label="Collapse Ask Orion"
-                    >
-                      Close
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+            <AskOrionDock
+              scope="opportunities"
+              prompt="Ask Orion about this deal... (e.g. what are the main risks? or draft an email)"
+            />
           </>
         ) : null}
 

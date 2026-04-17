@@ -13,19 +13,14 @@ import {
   UserCircle2,
   X,
 } from 'lucide-react';
-import { emitDemoAction } from '@/lib/demo-actions';
 
-function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: string }): React.ReactElement {
+function Toggle({ defaultEnabled }: { defaultEnabled: boolean }): React.ReactElement {
   const [enabled, setEnabled] = useState(defaultEnabled);
 
   return (
     <button
       type="button"
-      onClick={() => {
-        const nextValue = !enabled;
-        setEnabled(nextValue);
-        emitDemoAction(`${label} ${nextValue ? 'enabled' : 'disabled'} (demo mode).`);
-      }}
+      onClick={() => setEnabled((value) => !value)}
       className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#cba6f7]' : 'bg-[#7f849c]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]`}
       aria-pressed={enabled}
     >
@@ -46,10 +41,10 @@ export default function SettingsPage(): React.ReactElement {
           <Link href="/pipeline" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Pipeline</Link>
         </nav>
         <div className="relative flex flex-wrap items-center gap-3 text-[#a6adc8] sm:gap-4">
-          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></button>
+          <Link href="/analytics" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></Link>
           <Link href="/automation-settings" className="hidden hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><SlidersHorizontal className="w-4 h-4" /></Link>
           <Link href="/settings" className="hidden text-[#cdd6f4] hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><Settings className="w-4 h-4" /></Link>
-          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="hidden w-8 h-8 rounded-full bg-[#45475a] items-center justify-center hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:flex"><UserCircle2 className="w-4 h-4" /></button>
+          <Link href="/settings" className="hidden w-8 h-8 rounded-full bg-[#45475a] items-center justify-center hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:flex"><UserCircle2 className="w-4 h-4" /></Link>
           <button
             type="button"
             onClick={() => setIsMobileHeaderMenuOpen((value) => !value)}
@@ -107,19 +102,18 @@ export default function SettingsPage(): React.ReactElement {
             <div className="space-y-4">
               <div className="rounded-lg border border-[#45475a] bg-[#1e1e2e] p-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-[#a6adc8]">Display Name</p>
-                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">Orion Demo Admin</p>
+                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">Orion Workspace Admin</p>
               </div>
               <div className="rounded-lg border border-[#45475a] bg-[#1e1e2e] p-4">
                 <p className="text-xs uppercase tracking-[0.14em] text-[#a6adc8]">Email</p>
-                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">admin@orioncrm.demo</p>
+                <p className="mt-1 text-base font-semibold text-[#cdd6f4]">admin@orioncrm.com</p>
               </div>
-              <button
-                type="button"
-                onClick={() => emitDemoAction('Edit profile opened (demo mode).')}
+              <Link
+                href="/ask-orion?scope=settings"
                 className="rounded-lg bg-[#cba6f7] px-4 py-2 text-sm font-semibold text-[#11111b] hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
               >
                 Edit Profile
-              </button>
+              </Link>
             </div>
           </section>
 
@@ -134,21 +128,21 @@ export default function SettingsPage(): React.ReactElement {
                   <p className="text-lg font-semibold text-[#cdd6f4]">Email Notifications</p>
                   <p className="text-sm text-[#a6adc8]">Get updates for new leads and opportunity changes.</p>
                 </div>
-                <Toggle defaultEnabled label="Email Notifications" />
+                <Toggle defaultEnabled />
               </div>
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-lg font-semibold text-[#cdd6f4]">Compact Table View</p>
                   <p className="text-sm text-[#a6adc8]">Use denser rows in leads and analytics tables.</p>
                 </div>
-                <Toggle defaultEnabled={false} label="Compact Table View" />
+                <Toggle defaultEnabled={false} />
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-lg font-semibold text-[#cdd6f4]">Demo Action Toasts</p>
-                  <p className="text-sm text-[#a6adc8]">Show in-app feedback when demo actions run.</p>
+                  <p className="text-lg font-semibold text-[#cdd6f4]">In-app Notifications</p>
+                  <p className="text-sm text-[#a6adc8]">Show feedback banners for important account updates.</p>
                 </div>
-                <Toggle defaultEnabled label="Demo Action Toasts" />
+                <Toggle defaultEnabled />
               </div>
             </div>
           </section>
@@ -159,27 +153,24 @@ export default function SettingsPage(): React.ReactElement {
               Security and Access
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <button
-                type="button"
-                onClick={() => emitDemoAction('Password reset requested (demo mode).')}
+              <Link
+                href="/ask-orion?scope=settings"
                 className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
               >
                 Reset Password
-              </button>
-              <button
-                type="button"
-                onClick={() => emitDemoAction('2FA setup opened (demo mode).')}
+              </Link>
+              <Link
+                href="/ask-orion?scope=settings"
                 className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
               >
                 Configure 2FA
-              </button>
-              <button
-                type="button"
-                onClick={() => emitDemoAction('Session list opened (demo mode).')}
+              </Link>
+              <Link
+                href="/analytics"
                 className="rounded-lg border border-[#45475a] bg-[#313244] px-4 py-3 text-sm font-semibold text-[#cdd6f4] hover:bg-[#45475a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
               >
                 Active Sessions
-              </button>
+              </Link>
             </div>
           </section>
         </div>

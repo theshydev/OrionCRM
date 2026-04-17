@@ -1,7 +1,9 @@
 'use client';
 
-import { FormEvent, useMemo, useState } from 'react';
-import { Bot, Loader2, Send, Sparkles } from 'lucide-react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { Loader2, Send, Sparkles } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface AskOrionResponse {
   success: boolean;
@@ -44,6 +46,20 @@ export default function AskOrionPage(): React.ReactElement {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get('q')?.trim();
+    const scopeParam = params.get('scope');
+
+    if (query) {
+      setQuestion(query);
+    }
+
+    if (scopeParam && scopes.some((option) => option.value === scopeParam)) {
+      setScope(scopeParam as (typeof scopes)[number]['value']);
+    }
+  }, []);
 
   const canSubmit = useMemo(() => question.trim().length > 0 && !loading, [loading, question]);
 
@@ -189,10 +205,39 @@ export default function AskOrionPage(): React.ReactElement {
                 <p className="mb-1 text-xs uppercase tracking-[0.1em] text-[#a6adc8]">
                   {message.role === 'user' ? 'You' : 'Orion'}
                 </p>
-                <p className="whitespace-pre-wrap text-sm leading-7">
-                  {message.role === 'assistant' ? <Bot className="mr-2 inline h-4 w-4 text-[#94e2d5]" /> : null}
-                  {message.text}
-                </p>
+                {message.role === 'assistant' ? (
+                  <div className="space-y-3">
+                    <div className="rounded-xl border border-[#203e69] bg-[#1a1d33] px-4 py-3">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                          h1: ({ children }) => (
+                            <h3 className="mb-3 mt-1 text-xl font-semibold tracking-[0.01em] text-[#d8e4ff]">{children}</h3>
+                          ),
+                          h2: ({ children }) => (
+                            <h4 className="mb-3 mt-1 text-lg font-semibold text-[#d2defa]">{children}</h4>
+                          ),
+                          h3: ({ children }) => (
+                            <h5 className="mb-2 mt-1 text-base font-semibold text-[#c9d8f7]">{children}</h5>
+                          ),
+                          p: ({ children }) => <p className="text-[15px] leading-7 text-[#b9c9e6]">{children}</p>,
+                          ul: ({ children }) => <ul className="my-3 space-y-2 pl-5 text-[#b9c9e6]">{children}</ul>,
+                          ol: ({ children }) => <ol className="my-3 space-y-2 pl-5 text-[#b9c9e6]">{children}</ol>,
+                          li: ({ children }) => <li className="text-[15px] leading-7 marker:text-[#8adfcd]">{children}</li>,
+                          strong: ({ children }) => <strong className="font-semibold text-[#e3ecff]">{children}</strong>,
+                          em: ({ children }) => <em className="italic text-[#c6d7f8]">{children}</em>,
+                          code: ({ children }) => (
+                            <code className="rounded-md bg-[#12294c] px-1.5 py-0.5 text-[13px] text-[#b9d2ff]">{children}</code>
+                          ),
+                        }}
+                      >
+                        {message.text}
+                      </ReactMarkdown>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="whitespace-pre-wrap text-sm leading-7">{message.text}</p>
+                )}
               </article>
             ))}
           </div>

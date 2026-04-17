@@ -10,7 +10,7 @@ export function DashboardSection(): React.ReactElement {
           <div>
             <p className="text-sm text-foreground/60">Interface Preview</p>
             <h2 className="font-headline mt-2 text-2xl tracking-[-0.02em] text-foreground sm:text-3xl md:text-4xl">
-              Dashboard views inspired by your Orion screenshots
+              Professional dashboard views for Orion CRM
             </h2>
           </div>
           <BarChart3 className="hidden h-10 w-10 text-foreground/35 md:block" />

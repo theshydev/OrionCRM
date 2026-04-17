@@ -175,10 +175,28 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
   });
 }
 
+export async function deleteLead(id: string): Promise<null> {
+  return fetchApi<null>(`/api/leads/${id}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function deleteContact(id: string): Promise<null> {
+  return fetchApi<null>(`/api/contacts/${id}`, {
+    method: 'DELETE',
+  });
+}
+
 export async function createOpportunity(input: CreateOpportunityInput): Promise<OpportunityRecord> {
   return fetchApi<OpportunityRecord>('/api/opportunities', {
     method: 'POST',
     body: JSON.stringify(input),
+  });
+}
+
+export async function deleteOpportunity(id: string): Promise<null> {
+  return fetchApi<null>(`/api/opportunities/${id}`, {
+    method: 'DELETE',
   });
 }
 

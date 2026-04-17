@@ -1,75 +1,62 @@
-// This is your Prisma schema file
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
 model Lead {
-  id          String        @id @default(cuid())
-  firstName   String
-  lastName    String
-  email       String        @unique
-  phone       String?
-  companyId   String?
-  status      LeadStatus    @default(NEW)
-  source      String?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  
-  company     Company?      @relation(fields: [companyId], references: [id])
+  id           String        @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String        @unique
+  phone        String?
+  companyId    String?
+  status       LeadStatus    @default(NEW)
+  source       String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
   interactions Interaction[]
-  
+  company      Company?      @relation(fields: [companyId], references: [id])
+
   @@index([email])
   @@index([status])
   @@map("leads")
 }
 
-enum LeadStatus {
-  NEW
-  CONTACTED
-  QUALIFIED
-  CONVERTED
-  LOST
-}
-
 model Contact {
-  id          String        @id @default(cuid())
-  firstName   String
-  lastName    String
-  email       String        @unique
-  phone       String?
-  companyId   String?
-  title       String?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  
-  company     Company?      @relation(fields: [companyId], references: [id])
+  id            String        @id @default(cuid())
+  firstName     String
+  lastName      String
+  email         String        @unique
+  phone         String?
+  companyId     String?
+  title         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  company       Company?      @relation(fields: [companyId], references: [id])
+  interactions  Interaction[]
   opportunities Opportunity[]
-  interactions Interaction[]
-  
+
   @@index([email])
   @@map("contacts")
 }
 
 model Company {
-  id          String        @id @default(cuid())
-  name        String
-  industry    String?
-  website     String?
-  size        Int?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  
-  leads       Lead[]
-  contacts    Contact[]
+  id            String        @id @default(cuid())
+  name          String
+  industry      String?
+  website       String?
+  size          Int?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  contacts      Contact[]
+  leads         Lead[]
   opportunities Opportunity[]
-  
+
   @@map("companies")
 }
 
@@ -85,27 +72,24 @@ model Opportunity {
   closedAt          DateTime?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
-  
+  interactions      Interaction[]
   company           Company?      @relation(fields: [companyId], references: [id])
   contact           Contact?      @relation(fields: [contactId], references: [id])
   stage             PipelineStage @relation(fields: [stageId], references: [id])
-  interactions      Interaction[]
-  
+
   @@index([stageId])
   @@map("opportunities")
 }
 
 model PipelineStage {
-  id          String        @id @default(cuid())
-  name        String
-  order       Int
-  probability Int           @default(0)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  
+  id            String        @id @default(cuid())
+  name          String
+  order         Int           @unique
+  probability   Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
   opportunities Opportunity[]
-  
-  @@unique([order])
+
   @@map("pipeline_stages")
 }
 
@@ -119,23 +103,14 @@ model Interaction {
   opportunityId String?
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
-  
-  lead          Lead?           @relation(fields: [leadId], references: [id])
   contact       Contact?        @relation(fields: [contactId], references: [id])
+  lead          Lead?           @relation(fields: [leadId], references: [id])
   opportunity   Opportunity?    @relation(fields: [opportunityId], references: [id])
-  
+
   @@index([leadId])
   @@index([contactId])
   @@index([opportunityId])
   @@map("interactions")
-}
-
-enum InteractionType {
-  EMAIL
-  CALL
-  MEETING
-  NOTE
-  TASK
 }
 
 model AutomationRule {
@@ -148,6 +123,22 @@ model AutomationRule {
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   @@map("automation_rules")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum InteractionType {
+  EMAIL
+  CALL
+  MEETING
+  NOTE
+  TASK
 }

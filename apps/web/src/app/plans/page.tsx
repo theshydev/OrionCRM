@@ -14,11 +14,11 @@ const plans: PlanCard[] = [
   {
     name: 'Free Tier',
     status: 'Available now',
-    description: 'Best for college demo and pilot submissions.',
+    description: 'Best for early teams and pilot submissions.',
     features: [
       'Core CRM modules (Leads, Opportunities, Pipeline, Analytics)',
       'Ask Orion with Gemini integration',
-      'Live KPI charts and demo-safe methodology notes',
+      'Live KPI charts and workflow methodology notes',
     ],
     cta: 'Active',
   },
@@ -54,9 +54,9 @@ export default function PlansPage(): React.ReactElement {
           <p className="text-xs uppercase tracking-[0.16em] text-[#a6adc8]">Plans</p>
           <h1 className="mt-2 text-2xl font-semibold text-[#cdd6f4] sm:text-4xl">Orion Plans</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#a6adc8] sm:text-base">
-            Current college demo runs free-first. Paid tiers are product roadmap options for future rollout.
+            Orion currently runs free-first. Paid tiers are roadmap options for future rollout.
           </p>
-          <p className="mt-3 text-xs text-[#9399b2]">Free Tier is active for this demo.</p>
+          <p className="mt-3 text-xs text-[#9399b2]">Free Tier is currently active for your workspace.</p>
         </header>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">

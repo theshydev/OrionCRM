@@ -15,19 +15,14 @@ import {
   UserCircle2,
   X,
 } from 'lucide-react';
-import { emitDemoAction } from '@/lib/demo-actions';
 
-function Toggle({ defaultEnabled, label }: { defaultEnabled: boolean; label: string }): React.ReactElement {
+function Toggle({ defaultEnabled }: { defaultEnabled: boolean }): React.ReactElement {
   const [enabled, setEnabled] = useState(defaultEnabled);
 
   return (
     <button
       type="button"
-      onClick={() => {
-        const nextValue = !enabled;
-        setEnabled(nextValue);
-        emitDemoAction(`${label} ${nextValue ? 'enabled' : 'disabled'} (demo mode).`);
-      }}
+      onClick={() => setEnabled((value) => !value)}
       className={`w-10 h-6 rounded-full p-0.5 ${enabled ? 'bg-[#cba6f7]' : 'bg-[#7f849c]'} hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]`}
       aria-pressed={enabled}
     >
@@ -48,11 +43,11 @@ export default function AutomationSettingsPage(): React.ReactElement {
           <Link href="/pipeline" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Pipeline</Link>
         </nav>
         <div className="relative flex flex-wrap items-center gap-3 text-[#a6adc8] sm:gap-4">
-          <button type="button" onClick={() => emitDemoAction('Notifications opened (demo mode).')} className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></button>
+          <Link href="/analytics" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></Link>
           <Link href="/automation-settings" className="hidden text-[#cdd6f4] hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><SlidersHorizontal className="w-4 h-4" /></Link>
           <Link href="/settings" className="hidden hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><Settings className="w-4 h-4" /></Link>
-          <button type="button" onClick={() => emitDemoAction('Lead creation form opened (demo mode).')} className="rounded-xl bg-[#cba6f7] text-[#11111b] px-5 py-2 font-semibold text-sm hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] active:scale-[0.99]">Add Lead</button>
-          <button type="button" onClick={() => emitDemoAction('Profile menu opened (demo mode).')} className="hidden w-8 h-8 rounded-full bg-[#45475a] items-center justify-center hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:flex"><UserCircle2 className="w-4 h-4" /></button>
+          <Link href="/leads" className="rounded-xl bg-[#cba6f7] text-[#11111b] px-5 py-2 font-semibold text-sm hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] active:scale-[0.99]">Add Lead</Link>
+          <Link href="/settings" className="hidden w-8 h-8 rounded-full bg-[#45475a] items-center justify-center hover:bg-[#585b70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:flex"><UserCircle2 className="w-4 h-4" /></Link>
           <button
             type="button"
             onClick={() => setIsMobileHeaderMenuOpen((value) => !value)}
@@ -92,7 +87,7 @@ export default function AutomationSettingsPage(): React.ReactElement {
             <h1 className="mb-3 text-3xl font-semibold text-[#cdd6f4] sm:text-5xl lg:text-6xl">Automation Settings</h1>
             <p className="max-w-3xl text-lg text-[#a6adc8] sm:text-2xl lg:text-3xl">Configure automation rules, scoring heuristics, and workflow triggers used across your CRM pipeline.</p>
           </div>
-          <button type="button" onClick={() => emitDemoAction('Custom automation rule builder opened (demo mode).')} className="flex items-center justify-center gap-3 rounded-2xl bg-[#cba6f7] px-6 py-4 text-base font-semibold text-[#11111b] hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] active:scale-[0.99] sm:min-w-[250px] sm:px-8 sm:py-5 sm:text-[17px]"><Plus className="w-5 h-5" />Create Custom Rule</button>
+          <Link href="/ask-orion?scope=automation" className="flex items-center justify-center gap-3 rounded-2xl bg-[#cba6f7] px-6 py-4 text-base font-semibold text-[#11111b] hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] active:scale-[0.99] sm:min-w-[250px] sm:px-8 sm:py-5 sm:text-[17px]"><Plus className="w-5 h-5" />Create Custom Rule</Link>
         </div>
 
         <div className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_0.65fr]">
@@ -126,7 +121,7 @@ export default function AutomationSettingsPage(): React.ReactElement {
               </div>
               <div className="flex items-center gap-4">
                 <span className="px-3 py-1 rounded-full text-xs bg-[#133843] text-[#94e2d5]">Active</span>
-                <Toggle defaultEnabled label="Email Lead Ingestion" />
+                <Toggle defaultEnabled />
               </div>
             </div>
 
@@ -140,7 +135,7 @@ export default function AutomationSettingsPage(): React.ReactElement {
               </div>
               <div className="flex items-center gap-4">
                 <span className="px-3 py-1 rounded-full text-xs bg-[#313244] text-[#9399b2]">Inactive</span>
-                <Toggle defaultEnabled={false} label="Social Intent Sync" />
+                <Toggle defaultEnabled={false} />
               </div>
             </div>
           </div>
@@ -155,14 +150,14 @@ export default function AutomationSettingsPage(): React.ReactElement {
                   <p className="text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">Threshold Alert</p>
                   <p className="text-[15px] text-[#a6adc8]">Notify team when lead score &gt; 85</p>
                 </div>
-                <Toggle defaultEnabled label="Threshold Alert" />
+                <Toggle defaultEnabled />
               </div>
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">Decay Prevention</p>
                   <p className="text-[15px] text-[#a6adc8]">Auto-flag leads untouched for 48h</p>
                 </div>
-                <Toggle defaultEnabled label="Decay Prevention" />
+                <Toggle defaultEnabled />
               </div>
             </div>
           </section>
@@ -175,7 +170,7 @@ export default function AutomationSettingsPage(): React.ReactElement {
                   <p className="text-2xl font-semibold text-[#cdd6f4] sm:text-3xl">Smart Follow-up</p>
                   <p className="text-[15px] text-[#a6adc8]">Trigger sequence after first contact if no reply within 3 days.</p>
                 </div>
-                <button type="button" onClick={() => emitDemoAction('Smart follow-up sequence enabled (demo mode).')} className="w-8 h-8 rounded-full bg-[#cba6f7] text-[#11111b] flex items-center justify-center hover:bg-[#b4befe] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">✓</button>
+                <span className="w-8 h-8 rounded-full bg-[#cba6f7] text-[#11111b] flex items-center justify-center">✓</span>
               </div>
               <p className="text-sm text-[#9399b2]">Active for 2 sequences</p>
             </div>

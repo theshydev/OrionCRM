@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { emitDemoAction } from '@/lib/demo-actions';
+import { useEffect, useState } from 'react';
 import {
   BarChart3,
   Bot,
@@ -11,6 +11,8 @@ import {
   HelpCircle,
   LogOut,
   MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
   Rocket,
   SlidersHorizontal,
   Users,
@@ -44,9 +46,18 @@ const mobileNavigation: NavItem[] = [
 export default function Sidebar(): React.ReactElement {
   const pathname = usePathname();
   const isHome = pathname === '/';
-  const showDemoMessage = (message: string): void => {
-    emitDemoAction(message);
-  };
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
+  useEffect(() => {
+    const savedValue = window.localStorage.getItem('orion-sidebar-collapsed');
+    if (savedValue === '1') {
+      setIsCollapsed(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem('orion-sidebar-collapsed', isCollapsed ? '1' : '0');
+  }, [isCollapsed]);
 
   if (isHome) {
     return <></>;
@@ -61,21 +72,44 @@ export default function Sidebar(): React.ReactElement {
 
   return (
     <>
-      <aside className="orion-surface-soft hidden w-[260px] min-h-screen flex-col border-r border-[#13203d] md:flex">
-      <Link
-        href="/"
-        className="px-6 py-6 flex items-center gap-3 border-b border-[#13203d] hover:bg-[#0f203f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+      <aside
+        className={`orion-surface-soft hidden min-h-screen flex-col border-r border-[#13203d] transition-[width] duration-300 md:flex ${
+          isCollapsed ? 'w-[84px]' : 'w-[260px]'
+        }`}
       >
-        <div className="relative w-9 h-9 flex-shrink-0 rounded-lg overflow-hidden">
-          <Image src="/orbit-logo.png" alt="Orion" fill className="object-cover" />
-        </div>
-        <div>
-          <span className="text-[#d5e2ff] font-semibold text-xl leading-none">Orion CRM</span>
-          <p className="text-[10px] tracking-[0.16em] uppercase text-[#7f90b3] mt-0.5">Intelligent Partner</p>
-        </div>
-      </Link>
+      <div className={`border-b border-[#13203d] ${isCollapsed ? 'px-2 py-4' : 'px-4 py-4'}`}>
+        <div className={`flex ${isCollapsed ? 'flex-col items-center gap-3' : 'items-center gap-2'}`}>
+          <Link
+            href="/"
+            aria-label="Go to home"
+            className={`rounded-lg hover:bg-[#0f203f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] ${
+              isCollapsed ? 'flex h-11 w-11 items-center justify-center' : 'flex flex-1 items-center gap-3 px-2 py-2'
+            }`}
+          >
+            <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg">
+              <Image src="/orbit-logo.png" alt="Orion" fill sizes="36px" className="object-cover" />
+            </div>
+            {!isCollapsed ? (
+              <div>
+                <span className="text-[#d5e2ff] font-semibold text-xl leading-none">Orion CRM</span>
+                <p className="text-[10px] tracking-[0.16em] uppercase text-[#7f90b3] mt-0.5">Intelligent Partner</p>
+              </div>
+            ) : null}
+          </Link>
 
-      <nav className="px-3 py-5 space-y-1">
+          <button
+            type="button"
+            onClick={() => setIsCollapsed((value) => !value)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2c3f66] bg-[#102443] text-[#a7b9dc] hover:bg-[#173462] hover:text-[#d5e2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {isCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      <nav className={`${isCollapsed ? 'space-y-2 px-2 py-4' : 'space-y-1 px-3 py-5'}`}>
         {crmNavigation.map((item) => {
           const Icon = item.icon;
           const isActive = isActiveLink(item.href);
@@ -85,94 +119,138 @@ export default function Sidebar(): React.ReactElement {
               key={item.name}
               href={item.href}
               className={`
-                relative flex items-center gap-3 px-4 py-3 rounded-lg group
+                relative flex items-center rounded-lg group
+                ${isCollapsed ? 'justify-center px-0 py-3' : 'gap-3 px-4 py-3'}
                 ${isActive ? 'bg-[#11254b] text-[#b084ff]' : 'text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d5e2ff]'}
               `}
               aria-current={isActive ? 'page' : undefined}
+              title={isCollapsed ? item.name : undefined}
             >
-              {isActive ? <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-10 rounded-l bg-[#b084ff]" /> : null}
+              {isActive ? <span className={`absolute right-0 top-1/2 -translate-y-1/2 w-[3px] rounded-l bg-[#b084ff] ${isCollapsed ? 'h-6' : 'h-10'}`} /> : null}
               <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#b084ff]' : 'text-[#7f90b3] group-hover:text-[#d5e2ff]'}`} />
-              <span className="text-[17px] font-medium">{item.name}</span>
+              {!isCollapsed ? <span className="text-[17px] font-medium">{item.name}</span> : null}
             </Link>
           );
         })}
 
       </nav>
 
-      <div className="flex-1 px-4">
+      <div className={`flex-1 ${isCollapsed ? 'px-2' : 'px-4'}`}>
         {pathname.startsWith('/leads') ? (
-          <div className="orion-surface rounded-xl p-4 text-[#b9c8e6]">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#7f90b3] mb-2">Feature Spotlight</p>
-            <p className="text-lg font-semibold text-[#d5e2ff]">Automated Capture</p>
-            <p className="text-sm text-[#9db0d5] mt-2 leading-6">Orion is currently syncing leads from 14 active channels.</p>
-            <button
-              type="button"
-              onClick={() => showDemoMessage('Lead sync manager opened (demo mode).')}
-              className="mt-4 w-full rounded-lg bg-[#152b53] text-[#b9c8e6] py-2 text-sm font-semibold hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+          isCollapsed ? (
+            <Link
+              href="/automation-settings"
+              className="flex h-11 w-full items-center justify-center rounded-xl bg-[#152b53] text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+              title="Manage Sync"
+              aria-label="Manage Sync"
             >
-              Manage Sync
-            </button>
-          </div>
+              <SlidersHorizontal className="h-4 w-4" />
+            </Link>
+          ) : (
+            <div className="orion-surface rounded-xl p-4 text-[#b9c8e6]">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#7f90b3] mb-2">Feature Spotlight</p>
+              <p className="text-lg font-semibold text-[#d5e2ff]">Automated Capture</p>
+              <p className="text-sm text-[#9db0d5] mt-2 leading-6">Orion is currently syncing leads from 14 active channels.</p>
+              <Link
+                href="/automation-settings"
+                className="mt-4 w-full rounded-lg bg-[#152b53] text-[#b9c8e6] py-2 text-sm font-semibold hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+              >
+                Manage Sync
+              </Link>
+            </div>
+          )
         ) : null}
 
         {pathname.startsWith('/opportunities') ? (
-          <div className="orion-surface rounded-xl p-4 text-[#b9c8e6]">
-            <p className="text-sm text-[#9db0d5] mb-3">Need assistance?</p>
-            <button
-              type="button"
-              onClick={() => showDemoMessage('Orion assistant opened for this opportunity (demo mode).')}
-              className="w-full rounded-lg bg-[#b084ff] text-[#220f47] py-2.5 text-sm font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+          isCollapsed ? (
+            <Link
+              href="/ask-orion?scope=opportunities"
+              className="flex h-11 w-full items-center justify-center rounded-xl bg-[#b084ff] text-[#220f47] hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+              title="Ask Orion"
+              aria-label="Ask Orion"
             >
-              Ask Orion
-            </button>
-          </div>
+              <Bot className="h-4 w-4" />
+            </Link>
+          ) : (
+            <div className="orion-surface rounded-xl p-4 text-[#b9c8e6]">
+              <p className="text-sm text-[#9db0d5] mb-3">Need assistance?</p>
+              <Link
+                href="/ask-orion?scope=opportunities"
+                className="w-full rounded-lg bg-[#b084ff] text-[#220f47] py-2.5 text-sm font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+              >
+                Ask Orion
+              </Link>
+            </div>
+          )
         ) : null}
 
         {pathname.startsWith('/pipeline') ? (
-          <button
-            type="button"
-            onClick={() => showDemoMessage('Pipeline assistant launched (demo mode).')}
-            className="w-full mt-auto rounded-2xl bg-[#b084ff] text-[#220f47] py-4 text-base font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99]"
+          <Link
+            href="/ask-orion?scope=pipeline"
+            className={`w-full mt-auto bg-[#b084ff] text-[#220f47] font-semibold hover:bg-[#be9cff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] active:scale-[0.99] ${
+              isCollapsed
+                ? 'flex h-11 items-center justify-center rounded-xl'
+                : 'rounded-2xl py-4 text-base'
+            }`}
+            title={isCollapsed ? 'Ask Orion' : undefined}
+            aria-label="Ask Orion"
           >
-            Ask Orion
-          </button>
+            {isCollapsed ? <Bot className="h-4 w-4" /> : 'Ask Orion'}
+          </Link>
         ) : null}
       </div>
 
-      <div className="px-4 py-4 border-t border-[#13203d] space-y-1">
-        <button
-          type="button"
-          onClick={() => showDemoMessage('Help center opened (demo mode).')}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d5e2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+      <div className={`border-t border-[#13203d] ${isCollapsed ? 'space-y-2 px-2 py-4' : 'space-y-1 px-4 py-4'}`}>
+        <Link
+          href="/settings"
+          className={`w-full rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d5e2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] ${
+            isCollapsed ? 'flex h-10 items-center justify-center' : 'flex items-center gap-3 px-3 py-2.5'
+          }`}
+          title={isCollapsed ? 'Help' : undefined}
+          aria-label="Help"
         >
           <HelpCircle className="w-4 h-4" />
-          <span className="text-[17px]">Help</span>
-        </button>
+          {!isCollapsed ? <span className="text-[17px]">Help</span> : null}
+        </Link>
 
-        <button
-          type="button"
-          onClick={() => showDemoMessage('Logout simulation complete (demo mode).')}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d5e2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+        <Link
+          href="/"
+          className={`w-full rounded-lg text-[#90a5cc] hover:bg-[#0f203f] hover:text-[#d5e2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] ${
+            isCollapsed ? 'flex h-10 items-center justify-center' : 'flex items-center gap-3 px-3 py-2.5'
+          }`}
+          title={isCollapsed ? 'Logout' : undefined}
+          aria-label="Logout"
         >
           <LogOut className="w-4 h-4" />
-          <span className="text-[17px]">Logout</span>
-        </button>
+          {!isCollapsed ? <span className="text-[17px]">Logout</span> : null}
+        </Link>
 
         <Link
           href="/plans"
-          className="mt-2 block w-full rounded-lg bg-[#152b53] py-2 text-center text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+          className={`mt-2 w-full rounded-lg bg-[#152b53] text-center font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] ${
+            isCollapsed
+              ? 'flex h-10 items-center justify-center'
+              : 'block py-2 text-sm'
+          }`}
+          title={isCollapsed ? 'Upgrade Plan' : undefined}
+          aria-label="Upgrade Plan"
         >
-          Upgrade Plan
+          {isCollapsed ? <Rocket className="h-4 w-4" /> : 'Upgrade Plan'}
         </Link>
 
-        <button
-          type="button"
-          onClick={() => showDemoMessage('Contact panel opened (demo mode).')}
-          className="w-full rounded-lg bg-[#152b53] py-2 text-sm font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff]"
+        <Link
+          href="/ask-orion?scope=general"
+          className={`w-full rounded-lg bg-[#152b53] font-semibold text-[#b9c8e6] hover:bg-[#1a3361] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#be9cff] ${
+            isCollapsed
+              ? 'flex h-10 items-center justify-center'
+              : 'py-2 text-sm'
+          }`}
+          title={isCollapsed ? 'Contact' : undefined}
+          aria-label="Contact"
         >
-          <MessageSquare className="inline w-4 h-4 mr-2" />
-          Contact
-        </button>
+          <MessageSquare className={`inline w-4 h-4 ${isCollapsed ? '' : 'mr-2'}`} />
+          {!isCollapsed ? 'Contact' : null}
+        </Link>
       </div>
       </aside>
 

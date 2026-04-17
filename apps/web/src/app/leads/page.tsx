@@ -8,17 +8,18 @@ import {
   Clock3,
   Filter,
   Menu,
-  MoreVertical,
   Search,
   Settings,
   SlidersHorizontal,
   Sparkles,
+  Trash2,
   UserCircle2,
   X,
   Zap,
 } from 'lucide-react';
 import {
   createLead,
+  deleteLead,
   getCompanies,
   getLeads,
   getOpportunities,
@@ -26,6 +27,8 @@ import {
   type LeadRecord,
   type OpportunityRecord,
 } from '@/lib/api';
+import AskOrionDock from '@/components/AskOrionDock';
+import WorkspaceTopNav from '@/components/WorkspaceTopNav';
 
 type FilterMode = 'all' | 'high' | 'recent';
 
@@ -122,6 +125,7 @@ function LeadsPageContent(): React.ReactElement {
   const [leadForm, setLeadForm] = useState<LeadFormState>(initialLeadForm);
   const [selectedCaptureDayKey, setSelectedCaptureDayKey] = useState<string | null>(null);
   const [isMobileHeaderMenuOpen, setIsMobileHeaderMenuOpen] = useState(false);
+  const [deletingLeadId, setDeletingLeadId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -316,6 +320,30 @@ function LeadsPageContent(): React.ReactElement {
     }
   }
 
+  async function handleDeleteLead(lead: LeadRecord): Promise<void> {
+    const fullName = `${lead.firstName} ${lead.lastName}`;
+    const shouldDelete = window.confirm(`Delete contact ${fullName}? This action cannot be undone.`);
+
+    if (!shouldDelete) {
+      return;
+    }
+
+    try {
+      setDeletingLeadId(lead.id);
+      setSubmitMessage(null);
+
+      await deleteLead(lead.id);
+
+      setLeads((current) => current.filter((item) => item.id !== lead.id));
+      setTotal((current) => Math.max(0, current - 1));
+      setSubmitMessage(`${fullName} deleted.`);
+    } catch (deleteError) {
+      setSubmitMessage(deleteError instanceof Error ? deleteError.message : 'Failed to delete contact');
+    } finally {
+      setDeletingLeadId(null);
+    }
+  }
+
   return (
     <div className="workspace-shell min-h-screen bg-transparent px-4 pb-24 pt-5 text-[#cdd6f4] sm:px-6 lg:px-8 md:pb-8">
       <header className="mb-8 flex flex-col gap-4 border-b border-[#313244] pb-4 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:pb-0">
@@ -329,11 +357,13 @@ function LeadsPageContent(): React.ReactElement {
             className="w-full rounded-xl border border-[#313244] bg-[#081c3d] py-2.5 pl-9 pr-3 text-sm text-[#a6adc8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"
           />
         </div>
-        <nav className="flex flex-wrap items-center gap-4 text-[15px] text-[#a6adc8] sm:gap-8">
-          <Link href="/dashboard" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Dashboard</Link>
-          <Link href="/leads" className="text-[#cdd6f4] border-b-2 border-[#cba6f7] pb-2 hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Leads</Link>
-          <Link href="/pipeline" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">Pipeline</Link>
-        </nav>
+        <WorkspaceTopNav
+          items={[
+            { label: 'Dashboard', href: '/dashboard' },
+            { label: 'Leads', href: '/leads' },
+            { label: 'Pipeline', href: '/pipeline' },
+          ]}
+        />
         <div className="relative flex flex-wrap items-center gap-3 text-[#a6adc8] sm:gap-4">
           <button type="button" className="hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><Bell className="w-4 h-4" /></button>
           <Link href="/automation-settings" className="hidden hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe] sm:block"><SlidersHorizontal className="w-4 h-4" /></Link>
@@ -569,8 +599,20 @@ function LeadsPageContent(): React.ReactElement {
 
               <div className="text-[15px] text-[#a6adc8]">{actionByStatus[lead.status]}</div>
 
-              <div>
-                <Link href="/ask-orion" className="text-[#a6adc8] hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]"><MoreVertical className="w-4 h-4" /></Link>
+              <div className="flex items-center gap-2">
+                <Link href="/ask-orion" className="text-[#a6adc8] hover:text-[#cdd6f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b4befe]">
+                  Ask
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleDeleteLead(lead)}
+                  disabled={deletingLeadId === lead.id}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#5e3b52] bg-[#2a1a26] text-[#f2a7bd] hover:bg-[#3a2230] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5bde6] disabled:cursor-not-allowed disabled:opacity-60"
+                  aria-label={`Delete ${lead.firstName} ${lead.lastName}`}
+                  title="Delete contact"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
           ))}
@@ -640,12 +682,10 @@ function LeadsPageContent(): React.ReactElement {
           </section>
         </div>
 
-        <div className="sticky bottom-20 mt-6 md:bottom-6">
-          <div className="rounded-2xl border border-[#45475a] bg-[#1e1e2e]/95 backdrop-blur px-5 py-3 flex items-center gap-4 shadow-[0_20px_40px_rgba(4,10,24,0.5)]">
-            <div className="w-9 h-9 rounded-lg bg-[#cba6f7] text-[#11111b] flex items-center justify-center"><Zap className="w-4 h-4" /></div>
-            <p className="text-[#a6adc8]">Ask Orion to find high-value leads or draft an email...</p>
-          </div>
-        </div>
+        <AskOrionDock
+          scope="leads"
+          prompt="Ask Orion to find high-value leads or draft an email..."
+        />
       </div>
     </div>
   );

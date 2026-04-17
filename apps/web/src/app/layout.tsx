@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import '@fontsource/geist-sans';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
-import DemoToast from '@/components/DemoToast';
 
 export const metadata: Metadata = {
   title: 'Orion CRM',
@@ -32,7 +31,6 @@ export default function RootLayout({
           <Sidebar />
           <main className="flex-1 overflow-y-auto">{children}</main>
         </div>
-        <DemoToast />
       </body>
     </html>
   );
